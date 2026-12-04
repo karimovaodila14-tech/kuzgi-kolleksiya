@@ -1,0 +1,2333 @@
+<!DOCTYPE html>
+<html lang="uz" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AUTUMN STYLE — Premium Women's Autumn Fashion</title>
+
+  <!-- Google Fonts: Cormorant Garamond, Playfair Display & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#F8F3EB',
+            beige: '#E6D5C3',
+            brown: '#755743',
+            darkbrown: '#30251D',
+            sand: '#EFE6DA',
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', '"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
+          },
+          boxShadow: {
+            'soft': '0 12px 35px -8px rgba(48, 37, 29, 0.08)',
+            'card': '0 20px 45px -12px rgba(48, 37, 29, 0.14)',
+            'glow': '0 10px 25px -5px rgba(117, 87, 67, 0.25)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Custom Styles (Mirrors style.css) -->
+  <style>
+    :root {
+      --cream: #F8F3EB;
+      --beige: #E6D5C3;
+      --brown: #755743;
+      --dark-brown: #30251D;
+      --white: #FFFFFF;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--cream);
+      color: var(--dark-brown);
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--cream);
+      color: var(--dark-brown);
+      overflow-x: hidden;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F8F3EB;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #C9B39C;
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #755743;
+    }
+
+    /* Sticky Navbar Glassmorphism */
+    .navbar-glass {
+      background: rgba(248, 243, 235, 0.88);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(117, 87, 67, 0.12);
+    }
+
+    /* Fade-in Scroll Animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Product Card Hover Transitions */
+    .product-card {
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .product-card:hover {
+      transform: translateY(-7px);
+      box-shadow: 0 24px 48px -12px rgba(48, 37, 29, 0.16);
+    }
+    .product-img-primary,
+    .product-img-secondary {
+      transition: opacity 0.55s ease, transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .product-card:hover .product-img-primary {
+      transform: scale(1.07);
+    }
+    .product-card:hover .product-img-secondary {
+      opacity: 1;
+      transform: scale(1.07);
+    }
+    .quick-add-bar {
+      transform: translateY(100%);
+      opacity: 0;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+    }
+    .product-card:hover .quick-add-bar {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    /* Category Card Hover */
+    .category-card img {
+      transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .category-card:hover img {
+      transform: scale(1.1);
+    }
+    .category-overlay {
+      background: linear-gradient(to top, rgba(48, 37, 29, 0.85) 0%, rgba(48, 37, 29, 0.25) 55%, rgba(48, 37, 29, 0.05) 100%);
+      transition: background 0.4s ease;
+    }
+    .category-card:hover .category-overlay {
+      background: linear-gradient(to top, rgba(48, 37, 29, 0.92) 0%, rgba(117, 87, 67, 0.42) 60%, rgba(48, 37, 29, 0.15) 100%);
+    }
+    .category-explore-btn {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: all 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .category-card:hover .category-explore-btn {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Carousel Transitions */
+    .carousel-track {
+      display: flex;
+      transition: transform 0.65s cubic-bezier(0.25, 1, 0.5, 1);
+    }
+
+    /* Drawer & Modal Animations */
+    .drawer-backdrop {
+      transition: opacity 0.35s ease;
+    }
+    .drawer-panel {
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Decorative Floating Autumn Leaf Subtle Pulse */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-8px) rotate(3deg); }
+    }
+    .animate-float {
+      animation: floatSlow 6s ease-in-out infinite;
+    }
+
+    /* Hide scrollbar for horizontal filter pills on mobile */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="bg-cream text-darkbrown antialiased selection:bg-brown selection:text-white">
+
+  <!-- =========================================================
+       1. STICKY NAVBAR
+  ========================================================= -->
+  <header id="navbar" class="sticky top-0 z-40 navbar-glass transition-all duration-300">
+    <!-- Top Announcement Strip -->
+    <div class="bg-darkbrown text-cream text-[11px] sm:text-xs tracking-widest uppercase py-2 px-4 text-center font-medium">
+      <span>🍂 AUTUMN COLLECTION 2026 — O‘zbekiston bo‘ylab bepul yetkazib berish (500 000 so‘mdan yuqori buyurtmalarga)</span>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20 gap-2">
+        <!-- Mobile Hamburger Button -->
+        <button id="mobile-menu-btn" aria-label="Menyuni ochish" class="lg:hidden p-2 rounded-xl text-darkbrown hover:bg-beige/60 transition">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h12" />
+          </svg>
+        </button>
+
+        <!-- Brand Logo -->
+        <a href="#home" class="flex items-center gap-2.5 group shrink-0">
+          <span class="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-darkbrown text-cream flex items-center justify-center shadow-sm group-hover:bg-brown transition">
+            <!-- Autumn Leaf SVG Icon -->
+            <svg class="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 21c-4.5-3-7-7.2-7-11.5C5 5.4 8.1 3 12 3s7 2.4 7 6.5c0 4.3-2.5 8.5-7 11.5z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 21V9m0 5l-3-2.5m3 0l3-2.5" />
+            </svg>
+          </span>
+          <div class="flex flex-col">
+            <span class="font-serif text-lg sm:text-2xl font-bold tracking-[0.14em] text-darkbrown leading-none">AUTUMN STYLE</span>
+            <span class="text-[9px] sm:text-[10px] tracking-[0.28em] text-brown uppercase mt-0.5 hidden xs:block">Atelier &amp; Boutique</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden lg:flex items-center space-x-6 xl:space-x-7 text-sm font-medium text-darkbrown/90">
+          <a href="#home" class="nav-link hover:text-brown transition py-1 relative after:content-[''] after:absolute after:left-0 after:bottom-0 after:w-0 after:h-[1.5px] after:bg-brown hover:after:w-full after:transition-all">Home</a>
+          <a href="#carousel-section" class="nav-link hover:text-brown transition py-1 relative after:content-[''] after:absolute after:left-0 after:bottom-0 after:w-0 after:h-[1.5px] after:bg-brown hover:after:w-full after:transition-all">New Collection</a>
+          <a href="#categories-section" class="nav-link hover:text-brown transition py-1 relative after:content-[''] after:absolute after:left-0 after:bottom-0 after:w-0 after:h-[1.5px] after:bg-brown hover:after:w-full after:transition-all">Women</a>
+          <button onclick="quickFilterCategory('Ko‘ylak')" class="hover:text-brown transition py-1">Dresses</button>
+          <button onclick="quickFilterCategory('Palto')" class="hover:text-brown transition py-1">Coats</button>
+          <button onclick="quickFilterCategory('Sviter')" class="hover:text-brown transition py-1">Sweaters</button>
+          <button onclick="quickFilterCategory('Aksessuarlar')" class="hover:text-brown transition py-1">Accessories</button>
+          <a href="#footer-contact" class="nav-link hover:text-brown transition py-1 relative after:content-[''] after:absolute after:left-0 after:bottom-0 after:w-0 after:h-[1.5px] after:bg-brown hover:after:w-full after:transition-all">Contact</a>
+        </nav>
+
+        <!-- Right Utility Actions -->
+        <div class="flex items-center gap-1.5 sm:gap-3">
+          <!-- Search Toggle -->
+          <button id="nav-search-toggle" aria-label="Qidirish" class="p-2 sm:p-2.5 rounded-full hover:bg-beige/70 text-darkbrown transition" title="Qidiruv">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z" />
+            </svg>
+          </button>
+
+          <!-- Wishlist Indicator -->
+          <button id="nav-wishlist-btn" aria-label="Sevimlilar" class="relative p-2 sm:p-2.5 rounded-full hover:bg-beige/70 text-darkbrown transition hidden sm:inline-flex" title="Sevimli kiyimlar">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+            </svg>
+            <span id="wishlist-count-badge" class="absolute -top-0.5 -right-0.5 w-4 h-4 rounded-full bg-brown text-white text-[10px] font-bold flex items-center justify-center">0</span>
+          </button>
+
+          <!-- Shopping Cart Button -->
+          <button id="open-cart-btn" aria-label="Savat" class="relative p-2 sm:p-2.5 rounded-full hover:bg-beige/70 text-darkbrown transition flex items-center gap-1.5" title="Savat">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 10-7.5 0v4.5m11.356-1.993l1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 01-1.12-1.243l1.264-12A1.125 1.125 0 015.513 7.5h12.974c.576 0 1.059.435 1.119 1.007z" />
+            </svg>
+            <span id="cart-count-badge" class="min-w-[20px] h-5 px-1 rounded-full bg-darkbrown text-cream text-[11px] font-semibold flex items-center justify-center">0</span>
+          </button>
+
+          <!-- Login / Register Button -->
+          <button id="open-auth-btn" class="px-3 sm:px-4 py-2 rounded-full bg-darkbrown text-cream hover:bg-brown text-xs sm:text-sm font-medium transition shadow-sm flex items-center gap-1.5 shrink-0">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
+            </svg>
+            <span id="auth-btn-label" class="hidden md:inline">Login / Register</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Expandable Quick Search Bar -->
+      <div id="nav-search-bar" class="hidden pb-4 pt-1 border-t border-brown/10">
+        <div class="relative max-w-2xl mx-auto">
+          <input id="nav-search-input" type="text" placeholder="Kuzgi palto, sviter, ko‘ylak yoki aksessuar qidiring..." class="w-full pl-11 pr-24 py-2.5 rounded-full bg-white border border-beige focus:border-brown focus:outline-none text-sm text-darkbrown placeholder:text-brown/50 shadow-sm" />
+          <svg class="w-5 h-5 text-brown absolute left-4 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z" />
+          </svg>
+          <button id="nav-search-go" class="absolute right-1.5 top-1/2 -translate-y-1/2 px-4 py-1.5 rounded-full bg-darkbrown text-cream text-xs font-medium hover:bg-brown transition">Qidirish</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Hamburger Drawer Menu -->
+  <div id="mobile-drawer" class="fixed inset-0 z-50 hidden">
+    <div id="mobile-drawer-backdrop" class="fixed inset-0 bg-darkbrown/50 backdrop-blur-xs"></div>
+    <aside class="relative w-72 max-w-[85vw] h-full bg-cream shadow-2xl flex flex-col justify-between p-6 overflow-y-auto">
+      <div>
+        <div class="flex items-center justify-between pb-5 border-b border-beige">
+          <span class="font-serif text-xl font-bold tracking-widest text-darkbrown">AUTUMN STYLE</span>
+          <button id="close-mobile-drawer" class="p-2 rounded-full hover:bg-beige text-darkbrown">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <nav class="mt-6 flex flex-col space-y-3 text-base font-medium text-darkbrown">
+          <a href="#home" class="mobile-nav-link py-2 px-3 rounded-xl hover:bg-beige/60 transition">Home</a>
+          <a href="#carousel-section" class="mobile-nav-link py-2 px-3 rounded-xl hover:bg-beige/60 transition">New Collection</a>
+          <a href="#categories-section" class="mobile-nav-link py-2 px-3 rounded-xl hover:bg-beige/60 transition">Women</a>
+          <button onclick="quickFilterCategory('Ko‘ylak'); closeMobileMenu();" class="text-left py-2 px-3 rounded-xl hover:bg-beige/60 transition">Dresses</button>
+          <button onclick="quickFilterCategory('Palto'); closeMobileMenu();" class="text-left py-2 px-3 rounded-xl hover:bg-beige/60 transition">Coats</button>
+          <button onclick="quickFilterCategory('Sviter'); closeMobileMenu();" class="text-left py-2 px-3 rounded-xl hover:bg-beige/60 transition">Sweaters</button>
+          <button onclick="quickFilterCategory('Aksessuarlar'); closeMobileMenu();" class="text-left py-2 px-3 rounded-xl hover:bg-beige/60 transition">Accessories</button>
+          <a href="#footer-contact" class="mobile-nav-link py-2 px-3 rounded-xl hover:bg-beige/60 transition">Contact</a>
+        </nav>
+      </div>
+
+      <div class="pt-6 border-t border-beige space-y-3">
+        <button onclick="closeMobileMenu(); openAuthModal('register');" class="w-full py-3 rounded-full bg-darkbrown text-cream text-sm font-medium hover:bg-brown transition">
+          Login / Register
+        </button>
+        <p class="text-xs text-center text-brown">Toshkent sh., Amir Temur shoh ko‘chasi 45</p>
+      </div>
+    </aside>
+  </div>
+
+  <!-- =========================================================
+       2. HERO SECTION
+  ========================================================= -->
+  <section id="home" class="relative overflow-hidden bg-gradient-to-br from-cream via-sand to-beige/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16 lg:py-20">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+        
+        <!-- Editorial Text Column -->
+        <div class="lg:col-span-6 space-y-6 text-center lg:text-left z-10">
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/80 border border-brown/20 shadow-xs">
+            <span class="w-2 h-2 rounded-full bg-brown animate-pulse"></span>
+            <span class="text-xs sm:text-sm font-semibold tracking-[0.22em] text-brown uppercase">AUTUMN COLLECTION 2026</span>
+          </div>
+
+          <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl xl:text-[64px] font-bold text-darkbrown leading-[1.12] tracking-tight">
+            Discover the beauty of <span class="italic font-normal text-brown">autumn</span>
+          </h1>
+
+          <p class="font-serif italic text-xl sm:text-2xl text-brown/90">
+            "Fall in love with your style."
+          </p>
+
+          <p class="text-sm sm:text-base text-darkbrown/80 max-w-xl mx-auto lg:mx-0 leading-relaxed">
+            Tabiiy jun, yumshoq kashmir va iliq kuzgi ranglar uyg‘unligi. Har bir ayol o‘zini nafis, erkin va betakror his qilishi uchun yaratilgan eksklyuziv 2026 kuzgi kolleksiyani kashf eting.
+          </p>
+
+          <!-- CTA Buttons -->
+          <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3.5 pt-2">
+            <a href="#products-section" class="px-7 sm:px-8 py-3.5 sm:py-4 rounded-full bg-darkbrown text-cream hover:bg-brown text-xs sm:text-sm font-semibold tracking-widest uppercase transition-all shadow-glow hover:-translate-y-0.5">
+              SHOP NOW
+            </a>
+            <a href="#carousel-section" class="px-7 sm:px-8 py-3.5 sm:py-4 rounded-full bg-white/90 text-darkbrown border border-darkbrown/20 hover:border-darkbrown hover:bg-white text-xs sm:text-sm font-semibold tracking-widest uppercase transition-all hover:-translate-y-0.5">
+              EXPLORE COLLECTION
+            </a>
+          </div>
+
+          <!-- Editorial Metrics -->
+          <div class="grid grid-cols-3 gap-4 pt-6 border-t border-brown/15 max-w-md mx-auto lg:mx-0">
+            <div>
+              <p class="font-serif text-2xl sm:text-3xl font-bold text-darkbrown">100%</p>
+              <p class="text-xs text-brown mt-0.5">Tabiiy matolar</p>
+            </div>
+            <div>
+              <p class="font-serif text-2xl sm:text-3xl font-bold text-darkbrown">24+</p>
+              <p class="text-xs text-brown mt-0.5">Yangi modellar</p>
+            </div>
+            <div>
+              <p class="font-serif text-2xl sm:text-3xl font-bold text-darkbrown">4.9★</p>
+              <p class="text-xs text-brown mt-0.5">Mijozlar bahosi</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero Fashion Photography Card -->
+        <div class="lg:col-span-6 relative">
+          <div class="relative rounded-[2rem] overflow-hidden shadow-card aspect-[4/5] sm:aspect-[16/15] lg:aspect-[4/4.7] bg-beige">
+            <img
+              src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=1200&q=85"
+              onerror="this.src='https://placehold.co/900x1100/E6D5C3/30251D?text=AUTUMN+COLLECTION+2026'"
+              alt="Autumn Collection 2026 Women Fashion"
+              class="w-full h-full object-cover object-center"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-darkbrown/55 via-transparent to-transparent"></div>
+
+            <!-- Floating Lookbook Tag -->
+            <div class="absolute bottom-5 left-5 right-5 sm:bottom-7 sm:left-7 sm:right-7 bg-cream/95 backdrop-blur-md p-4 sm:p-5 rounded-2xl shadow-soft flex items-center justify-between gap-4">
+              <div>
+                <span class="text-[11px] uppercase tracking-widest text-brown font-semibold">Look of the Season</span>
+                <h3 class="font-serif text-base sm:text-lg font-bold text-darkbrown">Classic Beige Trench Coat</h3>
+                <p class="text-xs sm:text-sm text-brown font-medium">890 000 so‘m</p>
+              </div>
+              <button onclick="openBuyNowModal(1)" class="px-4 py-2.5 rounded-full bg-darkbrown text-cream text-xs font-semibold hover:bg-brown transition shrink-0">
+                Buyurtma
+              </button>
+            </div>
+          </div>
+
+          <!-- Decorative Secondary Floating Badge -->
+          <div class="hidden sm:flex items-center gap-3 absolute -top-5 -left-5 bg-white/95 backdrop-blur-md px-4 py-3 rounded-2xl shadow-soft border border-beige animate-float">
+            <div class="w-10 h-10 rounded-full bg-beige/70 flex items-center justify-center text-lg">🍂</div>
+            <div>
+              <p class="text-xs font-bold text-darkbrown">Yangi Kuzgi Mavsum</p>
+              <p class="text-[11px] text-brown">Eksklyuziv dizayn</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       3. AUTOMATIC FASHION CAROUSEL (10 SLIDES)
+  ========================================================= -->
+  <section id="carousel-section" class="py-16 sm:py-20 bg-white/60 border-y border-beige/70 reveal">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-4">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-[0.25em] text-brown">Editorial Lookbook</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-darkbrown mt-1">Kuzgi Moda Kolleksiyasi</h2>
+        </div>
+        <div class="flex items-center gap-3">
+          <button id="carousel-prev" aria-label="Oldingi slayd" class="w-11 h-11 rounded-full border border-brown/30 bg-cream hover:bg-darkbrown hover:text-cream text-darkbrown flex items-center justify-center transition shadow-xs">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
+            </svg>
+          </button>
+          <button id="carousel-next" aria-label="Keyingi slayd" class="w-11 h-11 rounded-full border border-brown/30 bg-cream hover:bg-darkbrown hover:text-cream text-darkbrown flex items-center justify-center transition shadow-xs">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Carousel Viewport -->
+      <div id="fashion-carousel" class="relative overflow-hidden rounded-3xl">
+        <div id="carousel-track" class="carousel-track gap-5">
+          <!-- Slides injected dynamically via JS -->
+        </div>
+      </div>
+
+      <!-- Dots Navigation -->
+      <div id="carousel-dots" class="flex items-center justify-center gap-2 mt-7 flex-wrap"></div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       4. CATEGORY SECTION (8 CARDS)
+  ========================================================= -->
+  <section id="categories-section" class="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+    <div class="text-center max-w-2xl mx-auto mb-12">
+      <span class="text-xs font-semibold uppercase tracking-[0.25em] text-brown">Curated Wardrobe</span>
+      <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-darkbrown mt-2">Kiyim Kategoriyalari</h2>
+      <p class="text-sm sm:text-base text-brown mt-3">O‘zingizga mos kuzgi uslubni tanlang. Har bir bo‘limda nafislik va qulaylik mujassam.</p>
+    </div>
+
+    <div id="categories-grid" class="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6">
+      <!-- 8 Category Cards injected via JS -->
+    </div>
+  </section>
+
+  <!-- =========================================================
+       5. PRODUCT SECTION — KUZGI KIYIMLAR (24 ITEMS) & FILTERS
+  ========================================================= -->
+  <section id="products-section" class="py-16 sm:py-24 bg-gradient-to-b from-sand/60 via-cream to-cream border-t border-beige/80 reveal">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+      
+      <!-- Section Header -->
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-[0.25em] text-brown">Autumn 2026 Catalog</span>
+          <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-darkbrown mt-1.5">Kuzgi Kiyimlar Kolleksiyasi</h2>
+          <p class="text-sm text-brown mt-2">Jami <span id="visible-products-count" class="font-bold text-darkbrown">24</span> ta premium model ko‘rsatilmoqda</p>
+        </div>
+
+        <!-- Search & Price Filter Controls -->
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full lg:w-auto">
+          <!-- Search Input -->
+          <div class="relative flex-1 sm:w-64">
+            <input id="catalog-search-input" type="text" placeholder="Model nomini qidiring..." class="w-full pl-10 pr-4 py-2.5 rounded-full bg-white border border-beige focus:border-brown focus:outline-none text-sm text-darkbrown placeholder:text-brown/50 shadow-xs" />
+            <svg class="w-4 h-4 text-brown absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z" />
+            </svg>
+          </div>
+
+          <!-- Price Filter Select -->
+          <select id="price-filter-select" aria-label="Narx bo‘yicha saralash" class="px-4 py-2.5 rounded-full bg-white border border-beige focus:border-brown focus:outline-none text-sm text-darkbrown font-medium shadow-xs cursor-pointer">
+            <option value="all">Barcha narxlar</option>
+            <option value="under-200">200 000 so‘mgacha</option>
+            <option value="200-500">200 000 – 500 000 so‘m</option>
+            <option value="500-1000">500 000 – 1 000 000 so‘m</option>
+            <option value="over-1000">1 000 000 so‘mdan yuqori</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Category Filter Tabs -->
+      <div id="category-filter-tabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-4 mb-8">
+        <button data-filter="Barcha kiyimlar" class="filter-tab active px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap transition bg-darkbrown text-cream shadow-xs">Barcha kiyimlar</button>
+        <button data-filter="Palto" class="filter-tab px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap transition bg-white text-darkbrown border border-beige hover:border-brown">Palto</button>
+        <button data-filter="Ko‘ylak" class="filter-tab px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap transition bg-white text-darkbrown border border-beige hover:border-brown">Ko‘ylak</button>
+        <button data-filter="Sviter" class="filter-tab px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap transition bg-white text-darkbrown border border-beige hover:border-brown">Sviter</button>
+        <button data-filter="Kardigan" class="filter-tab px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap transition bg-white text-darkbrown border border-beige hover:border-brown">Kardigan</button>
+        <button data-filter="Shim" class="filter-tab px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap transition bg-white text-darkbrown border border-beige hover:border-brown">Shim</button>
+        <button data-filter="Hijobli kiyimlar" class="filter-tab px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap transition bg-white text-darkbrown border border-beige hover:border-brown">Hijobli kiyimlar</button>
+        <button data-filter="Aksessuarlar" class="filter-tab px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap transition bg-white text-darkbrown border border-beige hover:border-brown">Aksessuarlar</button>
+      </div>
+
+      <!-- Responsive Product Grid (2 columns on 320px+ mobile, 3 on tablet, 4 on desktop) -->
+      <div id="products-grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-6 lg:gap-7">
+        <!-- 24 Product Cards rendered dynamically via JS -->
+      </div>
+
+      <!-- Empty Search State -->
+      <div id="no-products-found" class="hidden text-center py-16 px-4 bg-white/80 rounded-3xl border border-beige mt-6">
+        <div class="text-4xl mb-3">🍂</div>
+        <h3 class="font-serif text-2xl font-bold text-darkbrown">Mos kiyim topilmadi</h3>
+        <p class="text-sm text-brown mt-1 mb-5">Boshqa kalit so‘z yoki narx oralig‘ini tanlab ko‘ring.</p>
+        <button onclick="resetAllFilters()" class="px-6 py-2.5 rounded-full bg-darkbrown text-cream text-sm font-medium hover:bg-brown transition">Barcha kiyimlarni ko‘rsatish</button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =========================================================
+       6. ABOUT US & WHY CHOOSE US (4 CARDS)
+  ========================================================= -->
+  <section id="about-section" class="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+    <!-- About Us Editorial Block -->
+    <div class="bg-white rounded-[2rem] p-6 sm:p-12 lg:p-16 shadow-soft border border-beige/70 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center mb-16">
+      <div class="lg:col-span-5">
+        <div class="rounded-3xl overflow-hidden aspect-[4/4.5] bg-beige shadow-md">
+          <img
+            src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=900&q=85"
+            onerror="this.src='https://placehold.co/800x900/E6D5C3/30251D?text=AUTUMN+STYLE+ATELIER'"
+            alt="About Autumn Style"
+            class="w-full h-full object-cover"
+          />
+        </div>
+      </div>
+      <div class="lg:col-span-7 space-y-5">
+        <span class="text-xs font-semibold uppercase tracking-[0.25em] text-brown">Biz Haqimizda — About Us</span>
+        <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-darkbrown leading-tight">
+          AUTUMN STYLE — Nafislik va Qulaylik Uyg‘unligi
+        </h2>
+        <p class="text-base sm:text-lg text-darkbrown/85 leading-relaxed">
+          AUTUMN STYLE — kuz faslida nafislik, qulaylik va zamonaviy ayollar modasini birlashtiruvchi kiyimlar kolleksiyasi. Har bir bichim tabiiy matolar va nozik did bilan yaratiladi.
+        </p>
+        <blockquote class="p-5 rounded-2xl bg-cream border-l-4 border-brown font-serif italic text-lg sm:text-xl text-darkbrown">
+          "We believe every woman deserves to feel beautiful, confident and comfortable. Our autumn collection brings timeless elegance and modern style together."
+        </blockquote>
+        <div class="pt-2 flex flex-wrap gap-6 text-sm text-brown font-medium">
+          <span class="flex items-center gap-2">✓ Ekologik toza tabiiy jun va paxta</span>
+          <span class="flex items-center gap-2">✓ Cheklangan eksklyuziv tikuv</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Why Choose Us (4 Cards) -->
+    <div class="text-center max-w-xl mx-auto mb-10">
+      <span class="text-xs font-semibold uppercase tracking-[0.25em] text-brown">Afzalliklarimiz</span>
+      <h3 class="font-serif text-3xl sm:text-4xl font-bold text-darkbrown mt-1">Why Choose Us</h3>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      <!-- Card 1 -->
+      <div class="group bg-white p-7 rounded-3xl border border-beige/80 shadow-xs hover:shadow-card hover:-translate-y-1.5 transition-all duration-300">
+        <div class="w-13 h-13 w-12 h-12 rounded-2xl bg-cream text-brown group-hover:bg-darkbrown group-hover:text-cream flex items-center justify-center transition-colors mb-5">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12c0 1.268-.63 2.39-1.593 3.068a3.745 3.745 0 01-1.043 3.296 3.745 3.745 0 01-3.296 1.043A3.745 3.745 0 0112 21c-1.268 0-2.39-.63-3.068-1.593a3.746 3.746 0 01-3.296-1.043 3.745 3.745 0 01-1.043-3.296A3.745 3.745 0 013 12c0-1.268.63-2.39 1.593-3.068a3.745 3.745 0 011.043-3.296 3.746 3.746 0 013.296-1.043A3.746 3.746 0 0112 3c1.268 0 2.39.63 3.068 1.593a3.746 3.746 0 013.296 1.043 3.746 3.746 0 011.043 3.296A3.745 3.745 0 0121 12z" />
+          </svg>
+        </div>
+        <h4 class="font-serif text-xl font-bold text-darkbrown mb-2">Premium Quality</h4>
+        <p class="text-sm text-brown leading-relaxed">Yuqori sifatli kashmir, merinos juni va nafas oluvchi tabiiy matolardan tikilgan.</p>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="group bg-white p-7 rounded-3xl border border-beige/80 shadow-xs hover:shadow-card hover:-translate-y-1.5 transition-all duration-300">
+        <div class="w-12 h-12 rounded-2xl bg-cream text-brown group-hover:bg-darkbrown group-hover:text-cream flex items-center justify-center transition-colors mb-5">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z" />
+          </svg>
+        </div>
+        <h4 class="font-serif text-xl font-bold text-darkbrown mb-2">Elegant Design</h4>
+        <p class="text-sm text-brown leading-relaxed">Zamonaviy minimalizm va klassik kuzgi estetika uyg‘unligidagi nafis siluetlar.</p>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="group bg-white p-7 rounded-3xl border border-beige/80 shadow-xs hover:shadow-card hover:-translate-y-1.5 transition-all duration-300">
+        <div class="w-12 h-12 rounded-2xl bg-cream text-brown group-hover:bg-darkbrown group-hover:text-cream flex items-center justify-center transition-colors mb-5">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18.75a60.07 60.07 0 0115.797 2.101c.727.198 1.453-.342 1.453-1.096V18.75M3.75 4.5v.75A.75.75 0 013 6h-.75m0 0v-.375c0-.621.504-1.125 1.125-1.125H20.25M2.25 6v9m18-10.5v.75c0 .414.336.75.75.75h.75m-1.5-1.5h.375c.621 0 1.125.504 1.125 1.125v9.75c0 .621-.504 1.125-1.125 1.125h-.375m1.5-1.5H21a.75.75 0 00-.75.75v.75m0 0H3.75m0 0h-.375a1.125 1.125 0 01-1.125-1.125V15m1.5 1.5v-.75A.75.75 0 003 15h-.75M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
+          </svg>
+        </div>
+        <h4 class="font-serif text-xl font-bold text-darkbrown mb-2">Affordable Prices</h4>
+        <p class="text-sm text-brown leading-relaxed">To‘g‘ridan-to‘g‘ri atelyedan hamyonbop narxlar va mavsumiy maxsus chegirmalar.</p>
+      </div>
+
+      <!-- Card 4 -->
+      <div class="group bg-white p-7 rounded-3xl border border-beige/80 shadow-xs hover:shadow-card hover:-translate-y-1.5 transition-all duration-300">
+        <div class="w-12 h-12 rounded-2xl bg-cream text-brown group-hover:bg-darkbrown group-hover:text-cream flex items-center justify-center transition-colors mb-5">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 18.75a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h6m-9 0H3.375a1.125 1.125 0 01-1.125-1.125V14.25m17.25 4.5a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h1.125c.621 0 1.129-.504 1.09-1.124a17.902 17.902 0 00-3.213-9.193 2.056 2.056 0 00-1.58-.86H14.25M16.5 18.75h-2.25m0-11.177v-.958c0-.568-.422-1.048-.987-1.106a48.554 48.554 0 00-10.026 0 1.106 1.106 0 00-.987 1.106v7.635m12-6.677v6.677m0 4.5v-4.5m0 0h-12" />
+          </svg>
+        </div>
+        <h4 class="font-serif text-xl font-bold text-darkbrown mb-2">Fast Delivery</h4>
+        <p class="text-sm text-brown leading-relaxed">Toshkent bo‘ylab 24 soat ichida, viloyatlarga esa 2–3 kun ichida tezkor yetkazish.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       7. CUSTOMER REVIEWS CAROUSEL
+  ========================================================= -->
+  <section class="py-16 sm:py-20 bg-sand/70 border-y border-beige reveal">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-4">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-[0.25em] text-brown">Testimonials</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-darkbrown mt-1">Mijozlarimiz Fikrlari</h2>
+        </div>
+        <div class="flex items-center gap-2.5">
+          <button id="review-prev" aria-label="Oldingi fikr" class="w-10 h-10 rounded-full bg-white border border-beige hover:bg-darkbrown hover:text-cream text-darkbrown flex items-center justify-center transition">
+            ←
+          </button>
+          <button id="review-next" aria-label="Keyingi fikr" class="w-10 h-10 rounded-full bg-white border border-beige hover:bg-darkbrown hover:text-cream text-darkbrown flex items-center justify-center transition">
+            →
+          </button>
+        </div>
+      </div>
+
+      <div id="reviews-container" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Customer Review Cards rendered via JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       8. NEWSLETTER SECTION
+  ========================================================= -->
+  <section class="py-16 sm:py-24 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+    <div class="relative overflow-hidden rounded-[2rem] bg-darkbrown text-cream p-8 sm:p-14 text-center shadow-card">
+      <div class="absolute -top-20 -right-20 w-64 h-64 rounded-full bg-brown/25 blur-2xl pointer-events-none"></div>
+      <div class="absolute -bottom-20 -left-20 w-64 h-64 rounded-full bg-beige/10 blur-2xl pointer-events-none"></div>
+
+      <span class="text-xs uppercase tracking-[0.28em] text-beige font-semibold">AUTUMN STYLE CLUB</span>
+      <h2 class="font-serif text-3xl sm:text-5xl font-bold mt-3 mb-3">
+        "Stay in style this autumn."
+      </h2>
+      <p class="text-sm sm:text-base text-beige/85 max-w-lg mx-auto mb-8">
+        Yangi kolleksiyalar, yopiq chegirmalar va kuzgi stilist tavsiyalaridan birinchi bo‘lib xabardor bo‘ling.
+      </p>
+
+      <form id="newsletter-form" class="max-w-md mx-auto flex flex-col sm:flex-row gap-3">
+        <input id="newsletter-email" type="email" required placeholder="Email manzilingizni kiriting..." class="flex-1 px-5 py-3.5 rounded-full bg-white/10 border border-beige/30 text-cream placeholder:text-beige/60 focus:outline-none focus:border-beige text-sm" />
+        <button type="submit" class="px-7 py-3.5 rounded-full bg-cream text-darkbrown hover:bg-beige font-semibold text-sm tracking-wide transition shrink-0">
+          Subscribe
+        </button>
+      </form>
+      <p id="newsletter-feedback" class="text-xs text-beige mt-3 hidden"></p>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       9. FOOTER
+  ========================================================= -->
+  <footer id="footer-contact" class="bg-darkbrown text-cream pt-16 pb-10 border-t border-brown/30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-beige/15">
+        
+        <!-- Brand Info -->
+        <div class="space-y-4">
+          <div class="flex items-center gap-2.5">
+            <span class="w-8 h-8 rounded-full bg-cream text-darkbrown flex items-center justify-center font-serif font-bold">A</span>
+            <span class="font-serif text-xl font-bold tracking-[0.15em]">AUTUMN STYLE</span>
+          </div>
+          <p class="text-sm text-beige/80 leading-relaxed">
+            Ayollar uchun premium kuzgi kiyimlar internet-do‘koni. Nafislik, tabiiy matolar va zamonaviy dizayn uyg‘unligi.
+          </p>
+          <!-- Social Icons: Instagram, Telegram, Facebook -->
+          <div class="flex items-center gap-3 pt-1">
+            <a href="https://instagram.com" target="_blank" rel="noopener" aria-label="Instagram" class="w-10 h-10 rounded-full bg-white/10 hover:bg-brown flex items-center justify-center transition">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+              </svg>
+            </a>
+            <a href="https://t.me" target="_blank" rel="noopener" aria-label="Telegram" class="w-10 h-10 rounded-full bg-white/10 hover:bg-brown flex items-center justify-center transition">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+              </svg>
+            </a>
+            <a href="https://facebook.com" target="_blank" rel="noopener" aria-label="Facebook" class="w-10 h-10 rounded-full bg-white/10 hover:bg-brown flex items-center justify-center transition">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M22.675 0h-21.35c-.732 0-1.325.593-1.325 1.325v21.351c0 .731.593 1.324 1.325 1.324h11.495v-9.294h-3.128v-3.622h3.128v-2.671c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12v9.293h6.116c.73 0 1.323-.593 1.323-1.325v-21.35c0-.732-.593-1.325-1.325-1.325z"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div>
+          <h4 class="font-serif text-lg font-semibold mb-4 text-cream">Ma’lumotlar</h4>
+          <ul class="space-y-2.5 text-sm text-beige/80">
+            <li><a href="#about-section" class="hover:text-white transition">About us</a></li>
+            <li><a href="#footer-contact" class="hover:text-white transition">Contact</a></li>
+            <li><button onclick="openInfoModal('FAQ')" class="hover:text-white transition">FAQ (Ko‘p beriladigan savollar)</button></li>
+            <li><button onclick="openInfoModal('Delivery')" class="hover:text-white transition">Delivery (Yetkazib berish)</button></li>
+            <li><button onclick="openInfoModal('Return Policy')" class="hover:text-white transition">Return policy (Qaytarish shartlari)</button></li>
+          </ul>
+        </div>
+
+        <!-- Categories -->
+        <div>
+          <h4 class="font-serif text-lg font-semibold mb-4 text-cream">Kolleksiya</h4>
+          <ul class="space-y-2.5 text-sm text-beige/80">
+            <li><button onclick="quickFilterCategory('Palto')" class="hover:text-white transition">Coats &amp; Trench Coats</button></li>
+            <li><button onclick="quickFilterCategory('Sviter')" class="hover:text-white transition">Cashmere &amp; Knit Sweaters</button></li>
+            <li><button onclick="quickFilterCategory('Ko‘ylak')" class="hover:text-white transition">Autumn Midi Dresses</button></li>
+            <li><button onclick="quickFilterCategory('Hijobli kiyimlar')" class="hover:text-white transition">Hijab Autumn Outfits</button></li>
+            <li><button onclick="quickFilterCategory('Aksessuarlar')" class="hover:text-white transition">Scarves, Bags &amp; Boots</button></li>
+          </ul>
+        </div>
+
+        <!-- Contact Details -->
+        <div>
+          <h4 class="font-serif text-lg font-semibold mb-4 text-cream">Bog‘lanish</h4>
+          <ul class="space-y-3 text-sm text-beige/80">
+            <li class="flex items-start gap-2.5">
+              <span>📍</span>
+              <span>Toshkent sh., Amir Temur shoh ko‘chasi, 45-uy (Autumn Atelier)</span>
+            </li>
+            <li class="flex items-center gap-2.5">
+              <span>📞</span>
+              <a href="tel:+998901234567" class="hover:text-white transition">+998 (90) 123-45-67</a>
+            </li>
+            <li class="flex items-center gap-2.5">
+              <span>✉️</span>
+              <a href="mailto:info@autumnstyle.uz" class="hover:text-white transition">info@autumnstyle.uz</a>
+            </li>
+            <li class="flex items-center gap-2.5">
+              <span>🕒</span>
+              <span>Har kuni: 10:00 – 21:00</span>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-beige/65 gap-3">
+        <p>© 2026 AUTUMN STYLE. Barcha huquqlar himoyalangan.</p>
+        <p>Designed with warmth &amp; autumn elegance.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       10. SHOPPING CART SLIDE-OVER DRAWER
+  ========================================================= -->
+  <div id="cart-drawer" class="fixed inset-0 z-50 hidden">
+    <div id="cart-backdrop" class="fixed inset-0 bg-darkbrown/55 backdrop-blur-xs"></div>
+    <div class="fixed inset-y-0 right-0 w-full max-w-md bg-cream shadow-2xl flex flex-col justify-between z-10">
+      
+      <!-- Cart Header -->
+      <div class="p-5 sm:p-6 border-b border-beige flex items-center justify-between bg-white/70">
+        <div class="flex items-center gap-2.5">
+          <h3 class="font-serif text-2xl font-bold text-darkbrown">Shopping Cart</h3>
+          <span id="drawer-cart-count" class="px-2.5 py-0.5 rounded-full bg-beige text-darkbrown text-xs font-bold">0</span>
+        </div>
+        <button id="close-cart-btn" class="p-2 rounded-full hover:bg-beige text-darkbrown transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Cart Body -->
+      <div id="cart-items-container" class="flex-1 overflow-y-auto p-5 sm:p-6 space-y-4">
+        <!-- Cart items or Empty Cart state injected via JS -->
+      </div>
+
+      <!-- Cart Footer -->
+      <div id="cart-footer" class="p-5 sm:p-6 border-t border-beige bg-white space-y-4">
+        <div class="flex items-center justify-between text-base">
+          <span class="text-brown font-medium">Umumiy narx:</span>
+          <span id="cart-total-price" class="font-serif text-2xl font-bold text-darkbrown">0 so‘m</span>
+        </div>
+        <button id="checkout-cart-btn" class="w-full py-3.5 rounded-full bg-darkbrown text-cream hover:bg-brown font-semibold text-sm tracking-wide transition shadow-glow">
+          Buyurtmani Rasmiylashtirish
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- =========================================================
+       11. BUY NOW / ORDER MODAL
+  ========================================================= -->
+  <div id="order-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-4">
+    <div id="order-backdrop" class="fixed inset-0 bg-darkbrown/60 backdrop-blur-xs"></div>
+    <div class="relative bg-cream rounded-3xl max-w-lg w-full max-h-[92vh] overflow-y-auto p-6 sm:p-8 shadow-2xl border border-beige z-10">
+      <div class="flex items-center justify-between pb-4 border-b border-beige">
+        <div>
+          <span class="text-[11px] uppercase tracking-widest text-brown font-semibold">Tezkor Buyurtma</span>
+          <h3 class="font-serif text-2xl font-bold text-darkbrown">Buyurtma Berish</h3>
+        </div>
+        <button id="close-order-modal" class="p-2 rounded-full hover:bg-beige text-darkbrown">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <form id="buy-now-form" class="mt-5 space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div>
+            <label class="block text-xs font-semibold text-darkbrown mb-1">Ism *</label>
+            <input id="order-fname" type="text" required placeholder="Madina" class="w-full px-4 py-2.5 rounded-xl bg-white border border-beige focus:border-brown focus:outline-none text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-darkbrown mb-1">Familiya *</label>
+            <input id="order-lname" type="text" required placeholder="Karimova" class="w-full px-4 py-2.5 rounded-xl bg-white border border-beige focus:border-brown focus:outline-none text-sm" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-darkbrown mb-1">Telefon raqami *</label>
+          <input id="order-phone" type="tel" required placeholder="+998 90 123 45 67" class="w-full px-4 py-2.5 rounded-xl bg-white border border-beige focus:border-brown focus:outline-none text-sm" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-darkbrown mb-1">Yetkazib berish manzili *</label>
+          <input id="order-address" type="text" required placeholder="Shahar, tuman, ko‘cha, uy raqami" class="w-full px-4 py-2.5 rounded-xl bg-white border border-beige focus:border-brown focus:outline-none text-sm" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-darkbrown mb-1">Kiyim modeli *</label>
+          <input id="order-model" type="text" required readonly class="w-full px-4 py-2.5 rounded-xl bg-sand/80 border border-beige text-darkbrown font-medium text-sm" />
+        </div>
+
+        <div class="grid grid-cols-2 gap-3.5">
+          <div>
+            <label class="block text-xs font-semibold text-darkbrown mb-1">Kiyim o‘lchami</label>
+            <select id="order-size" class="w-full px-4 py-2.5 rounded-xl bg-white border border-beige focus:border-brown focus:outline-none text-sm">
+              <option value="XS">XS</option>
+              <option value="S">S</option>
+              <option value="M" selected>M</option>
+              <option value="L">L</option>
+              <option value="XL">XL</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-darkbrown mb-1">Kiyim rangi</label>
+            <select id="order-color" class="w-full px-4 py-2.5 rounded-xl bg-white border border-beige focus:border-brown focus:outline-none text-sm">
+              <option value="Beige">Beige (Qaymoqrang)</option>
+              <option value="Brown">Brown (Jigarrang)</option>
+              <option value="Cream">Cream (Oq-krem)</option>
+              <option value="Black">Classic Black (Qora)</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-darkbrown mb-1">Izoh (ixtiyoriy)</label>
+          <textarea id="order-note" rows="2" placeholder="Qo‘shimcha istaklaringiz..." class="w-full px-4 py-2.5 rounded-xl bg-white border border-beige focus:border-brown focus:outline-none text-sm"></textarea>
+        </div>
+
+        <div id="order-success-box" class="hidden p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-sm font-medium text-center">
+          Your order has been successfully submitted!
+        </div>
+
+        <button type="submit" class="w-full py-3.5 rounded-full bg-darkbrown text-cream hover:bg-brown font-semibold text-sm tracking-wide transition shadow-glow">
+          Buyurtmani Tasdiqlash
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       12. REGISTRATION / LOGIN / FORGOT PASSWORD MODAL
+  ========================================================= -->
+  <div id="auth-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-4">
+    <div id="auth-backdrop" class="fixed inset-0 bg-darkbrown/60 backdrop-blur-xs"></div>
+    <div class="relative bg-cream rounded-3xl max-w-lg w-full max-h-[92vh] overflow-y-auto p-6 sm:p-8 shadow-2xl border border-beige z-10">
+      <div class="flex items-center justify-between pb-4 border-b border-beige">
+        <div>
+          <span class="text-[11px] uppercase tracking-widest text-brown font-semibold">AUTUMN STYLE ACCOUNT</span>
+          <h3 id="auth-modal-title" class="font-serif text-2xl font-bold text-darkbrown">Create Account</h3>
+        </div>
+        <button id="close-auth-modal" class="p-2 rounded-full hover:bg-beige text-darkbrown">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Mode Switcher Pills -->
+      <div class="grid grid-cols-3 gap-1.5 bg-sand p-1.5 rounded-full mt-5">
+        <button type="button" onclick="switchAuthTab('register')" id="tab-register" class="py-2 rounded-full text-xs font-semibold bg-darkbrown text-cream transition">Create Account</button>
+        <button type="button" onclick="switchAuthTab('login')" id="tab-login" class="py-2 rounded-full text-xs font-semibold text-darkbrown hover:bg-white/60 transition">Login</button>
+        <button type="button" onclick="switchAuthTab('forgot')" id="tab-forgot" class="py-2 rounded-full text-xs font-semibold text-darkbrown hover:bg-white/60 transition">Forgot Password</button>
+      </div>
+
+      <!-- Validation Alert Area -->
+      <div id="auth-message" class="hidden mt-4 p-3.5 rounded-2xl text-xs font-medium"></div>
+
+      <!-- REGISTER FORM -->
+      <form id="register-form" class="mt-5 space-y-3.5" novalidate>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-darkbrown mb-1">First Name *</label>
+            <input id="reg-fname" type="text" placeholder="Nilufar" class="w-full px-4 py-2.5 rounded-xl bg-white border border-beige focus:border-brown focus:outline-none text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-darkbrown mb-1">Last Name *</label>
+            <input id="reg-lname" type="text" placeholder="Tursunova" class="w-full px-4 py-2.5 rounded-xl bg-white border border-beige focus:border-brown focus:outline-none text-sm" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-darkbrown mb-1">Phone Number *</label>
+            <input id="reg-phone" type="tel" placeholder="+998901234567" class="w-full px-4 py-2.5 rounded-xl bg-white border border-beige focus:border-brown focus:outline-none text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-darkbrown mb-1">Email *</label>
+            <input id="reg-email" type="email" placeholder="nilufar@mail.uz" class="w-full px-4 py-2.5 rounded-xl bg-white border border-beige focus:border-brown focus:outline-none text-sm" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-darkbrown mb-1">Username *</label>
+          <input id="reg-username" type="text" placeholder="nilufar_style" class="w-full px-4 py-2.5 rounded-xl bg-white border border-beige focus:border-brown focus:outline-none text-sm" />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-darkbrown mb-1">Password *</label>
+            <input id="reg-password" type="password" placeholder="Kamida 6 ta belgi" class="w-full px-4 py-2.5 rounded-xl bg-white border border-beige focus:border-brown focus:outline-none text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-darkbrown mb-1">Confirm Password *</label>
+            <input id="reg-confirm" type="password" placeholder="Parolni takrorlang" class="w-full px-4 py-2.5 rounded-xl bg-white border border-beige focus:border-brown focus:outline-none text-sm" />
+          </div>
+        </div>
+
+        <button type="submit" class="w-full py-3.5 rounded-full bg-darkbrown text-cream hover:bg-brown font-semibold text-sm tracking-wide transition shadow-glow mt-2">
+          Create Account
+        </button>
+      </form>
+
+      <!-- LOGIN FORM -->
+      <form id="login-form" class="hidden mt-5 space-y-4" novalidate>
+        <div>
+          <label class="block text-xs font-semibold text-darkbrown mb-1">Email yoki Username *</label>
+          <input id="login-identity" type="text" placeholder="nilufar@mail.uz" class="w-full px-4 py-2.5 rounded-xl bg-white border border-beige focus:border-brown focus:outline-none text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-darkbrown mb-1">Password *</label>
+          <input id="login-password" type="password" placeholder="••••••••" class="w-full px-4 py-2.5 rounded-xl bg-white border border-beige focus:border-brown focus:outline-none text-sm" />
+        </div>
+        <button type="submit" class="w-full py-3.5 rounded-full bg-darkbrown text-cream hover:bg-brown font-semibold text-sm tracking-wide transition shadow-glow">
+          Login
+        </button>
+      </form>
+
+      <!-- FORGOT PASSWORD FORM -->
+      <form id="forgot-form" class="hidden mt-5 space-y-4" novalidate>
+        <p class="text-xs text-brown leading-relaxed">Ro‘yxatdan o‘tgan email manzilingizni kiriting. Parolni tiklash havolasi yuboriladi.</p>
+        <div>
+          <label class="block text-xs font-semibold text-darkbrown mb-1">Email *</label>
+          <input id="forgot-email" type="email" placeholder="nilufar@mail.uz" class="w-full px-4 py-2.5 rounded-xl bg-white border border-beige focus:border-brown focus:outline-none text-sm" />
+        </div>
+        <button type="submit" class="w-full py-3.5 rounded-full bg-darkbrown text-cream hover:bg-brown font-semibold text-sm tracking-wide transition shadow-glow">
+          Reset Password
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Info Modal for FAQ / Delivery / Return Policy -->
+  <div id="info-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+    <div onclick="closeInfoModal()" class="fixed inset-0 bg-darkbrown/60 backdrop-blur-xs"></div>
+    <div class="relative bg-cream rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-beige z-10">
+      <div class="flex items-center justify-between pb-3 border-b border-beige">
+        <h3 id="info-modal-title" class="font-serif text-2xl font-bold text-darkbrown">Ma’lumot</h3>
+        <button onclick="closeInfoModal()" class="p-2 rounded-full hover:bg-beige text-darkbrown">✕</button>
+      </div>
+      <div id="info-modal-body" class="mt-4 text-sm text-darkbrown/85 space-y-2.5 leading-relaxed"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2.5 max-w-[90vw] sm:max-w-sm pointer-events-none"></div>
+
+  <!-- =========================================================
+       JAVASCRIPT APPLICATION LOGIC (Mirrors script.js)
+  ========================================================= -->
+  <script>
+    // ---------------------------------------------------------
+    // 1. CURATED DATA: CAROUSEL SLIDES, CATEGORIES, 24 PRODUCTS, REVIEWS
+    // ---------------------------------------------------------
+    const CAROUSEL_SLIDES = [
+      {
+        title: "Kuzgi Trench Coat",
+        subtitle: "Klassik nafislik va shamoldan himoya",
+        tag: "01 / OUTERWEAR",
+        category: "Palto",
+        image: "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=900&q=85"
+      },
+      {
+        title: "Beige Palto",
+        subtitle: "Tabiiy jundan tikilgan iliq siluet",
+        tag: "02 / WOOL COATS",
+        category: "Palto",
+        image: "https://images.unsplash.com/photo-1539533018447-63fcce2678e3?auto=format&fit=crop&w=900&q=85"
+      },
+      {
+        title: "Oversize Sviter",
+        subtitle: "Yumshoq kashmir va erkin uslub",
+        tag: "03 / KNITWEAR",
+        category: "Sviter",
+        image: "https://www.mytheresa.com/image/1094/1238/100/6c/P01242013.jpg?image_c_version=2026-08-24T10%3A57%3A14.79Z"
+      },
+      {
+        title: "Elegant Kuzgi Ko‘ylak",
+        subtitle: "Kechki va kundalik uchrashuvlar uchun",
+        tag: "04 / DRESSES",
+        category: "Ko‘ylak",
+        image: "https://www.mytheresa.com/image/1094/1238/100/6c/P01115018.jpg"
+      },
+      {
+        title: "Kardigan",
+        subtitle: "Qatlamli kuzgi obrazlar uchun mukammal",
+        tag: "05 / CARDIGANS",
+        category: "Kardigan",
+        image: "https://images.uzum.uz/daknk75kiblcbcb70qh0/t_product_540_high.jpg"
+      },
+      {
+        title: "Ayollar Kostyumi",
+        subtitle: "Ishbilarmon va zamonaviy ayollar tanlovi",
+        tag: "06 / TAILORING",
+        category: "Shim",
+        image: "https://alm-basket-cdn-03.geobasket.net/vol18253/part1825360/1825360191/images/big/1.webp?picsUpdate=3"
+      },
+      {
+        title: "Kuzgi Casual Outfit",
+        subtitle: "Har kungi sayrlar uchun qulay kombinatsiya",
+        tag: "07 / CASUAL CHIC",
+        category: "Sviter",
+        image: "https://images.uzum.uz/da8p2tvac9cc164l2fqg/t_product_540_high.jpg"
+      },
+      {
+        title: "Uzun Palto",
+        subtitle: "Qirollik nafisligidagi maxi bichim",
+        tag: "08 / MAXI COATS",
+        category: "Palto",
+        image: "https://www.mytheresa.com/image/1094/1238/100/c6/P01107835.jpg"
+      },
+      {
+        title: "Hijobli Kuzgi Outfit",
+        subtitle: "Modest fashion va zamonaviy estetik uyg‘unlik",
+        tag: "09 / HIJAB FASHION",
+        category: "Hijobli kiyimlar",
+        image: "https://www.mytheresa.com/image/1094/1238/100/c2/P01115092.jpg"
+      },
+      {
+        title: "Minimalist Kuzgi Kiyimlar",
+        subtitle: "Ortiqcha bezaklarsiz sof nafislik",
+        tag: "10 / MINIMALISM",
+        category: "Barcha kiyimlar",
+        image: "https://www.mytheresa.com/image/1094/1238/100/dc/P01091687.jpg"
+      }
+    ];
+
+    const CATEGORIES = [
+      {
+        name: "Coats & Jackets",
+        filterKey: "Palto",
+        count: "6 ta model",
+        image: "https://images.unsplash.com/photo-1539533018447-63fcce2678e3?auto=format&fit=crop&w=900&q=85"
+      },
+      {
+        name: "Sweaters",
+        filterKey: "Sviter",
+        count: "4 ta model",
+        image: "https://www.mytheresa.com/image/1094/1238/100/6c/P01242013.jpg?image_c_version=2026-08-24T10%3A57%3A14.79Z"
+      },
+      {
+        name: "Dresses",
+        filterKey: "Ko‘ylak",
+        count: "3 ta model",
+        image: "https://www.mytheresa.com/image/1094/1238/100/6c/P01115018.jpg"
+      },
+      {
+        name: "Cardigans",
+        filterKey: "Kardigan",
+        count: "3 ta model",
+        image: "https://images.uzum.uz/daknk75kiblcbcb70qh0/t_product_540_high.jpg"
+      },
+      {
+        name: "Trousers",
+        filterKey: "Shim",
+        count: "2 ta model",
+        image: "https://alm-basket-cdn-03.geobasket.net/vol18253/part1825360/1825360191/images/big/1.webp?picsUpdate=3"
+      },
+      {
+        name: "Skirts",
+        filterKey: "Ko‘ylak",
+        count: "2 ta model",
+        image: "https://www.mytheresa.com/image/1094/1238/100/0c/P01060447.jpg"
+      },
+      {
+        name: "Hijab Fashion",
+        filterKey: "Hijobli kiyimlar",
+        count: "2 ta model",
+        image: "https://www.mytheresa.com/image/1094/1238/100/c2/P01115092.jpg"
+      },
+      {
+        name: "Accessories",
+        filterKey: "Aksessuarlar",
+        count: "4 ta model",
+        image: "https://thumbs.dreamstime.com/b/luxury-accessories-exquisite-watches-jewelry-handbags-reflective-granite-captivating-close-up-photograph-showcasing-288033349.jpg"
+      }
+    ];
+
+    const PRODUCTS = [
+      {
+        id: 1,
+        name: "Classic Beige Trench Coat",
+        price: 890000,
+        oldPrice: 1050000,
+        category: "Palto",
+        material: "100% Organik Paxta Gabardin",
+        colors: ["#E6D5C3", "#755743", "#30251D"],
+        sizes: ["XS", "S", "M", "L"],
+        rating: 4.9,
+        description: "Suv o‘tkazmaydigan klassik ikki bortli kuzgi trench palto.",
+        img1: "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=700&q=80",
+      
+      },
+      {
+        id: 2,
+        name: "Autumn Wool Coat",
+        price: 1250000,
+        oldPrice: 1450000,
+        category: "Palto",
+        material: "80% Merinos Juni, 20% Kashmir",
+        colors: ["#755743", "#E6D5C3", "#30251D"],
+        sizes: ["S", "M", "L", "XL"],
+        rating: 5.0,
+        description: "Sovuq kuz kunlari uchun issiq va yengil tabiiy jun palto.",
+        img1: "https://images.unsplash.com/photo-1539533018447-63fcce2678e3?auto=format&fit=crop&w=700&q=80",
+        
+      },
+      {
+        id: 3,
+        name: "Soft Knit Sweater",
+        price: 420000,
+        oldPrice: 490000,
+        category: "Sviter",
+        material: "Yumshoq Paxta va Viskoza",
+        colors: ["#F8F3EB", "#E6D5C3", "#755743"],
+        sizes: ["XS", "S", "M", "L"],
+        rating: 4.8,
+        description: "Teri uchun o‘ta mayin, bo‘yin qismi baland to‘qilgan sviter.",
+        img1: "https://www.mytheresa.com/image/1094/1238/100/6c/P01242013.jpg?image_c_version=2026-08-24T10%3A57%3A14.79Z",
+        
+      },
+      {
+        id: 4,
+        name: "Elegant Brown Cardigan",
+        price: 380000,
+        oldPrice: null,
+        category: "Kardigan",
+        material: "70% Jun, 30% Akril",
+        colors: ["#755743", "#30251D", "#E6D5C3"],
+        sizes: ["S", "M", "L"],
+        rating: 4.9,
+        description: "Marvarid tugmali nafis jigarrang kuzgi kardigan.",
+        img1: "https://images.uzum.uz/daknk75kiblcbcb70qh0/t_product_540_high.jpg",
+       
+      },
+      {
+        id: 5,
+        name: "Premium Cashmere Sweater",
+        price: 650000,
+        oldPrice: 780000,
+        category: "Sviter",
+        material: "100% Mo‘g‘ul Kashmir",
+        colors: ["#E6D5C3", "#F8F3EB", "#755743"],
+        sizes: ["XS", "S", "M", "L"],
+        rating: 5.0,
+        description: "Hashamatli yengillik va issiqlik beruvchi sof kashmir sviter.",
+        img1: "https://www.mytheresa.com/image/1094/1238/100/6c/P01242013.jpg?image_c_version=2026-08-24T10%3A57%3A14.79Z",
+       
+      },
+      {
+        id: 6,
+        name: "Autumn Midi Dress",
+        price: 520000,
+        oldPrice: 610000,
+        category: "Ko‘ylak",
+        material: "Ipaksimon Viskoza va Krep",
+        colors: ["#755743", "#E6D5C3", "#30251D"],
+        sizes: ["XS", "S", "M", "L"],
+        rating: 4.9,
+        description: "Bel qismi urg‘ulangan nafis kuzgi midi ko‘ylak.",
+        img1: "https://www.mytheresa.com/image/1094/1238/100/0c/P01060447.jpg",
+        
+      },
+      {
+        id: 7,
+        name: "Classic Black Dress",
+        price: 490000,
+        oldPrice: null,
+        category: "Ko‘ylak",
+        material: "Premium Kostyum Matosi",
+        colors: ["#30251D", "#755743"],
+        sizes: ["XS", "S", "M", "L", "XL"],
+        rating: 4.8,
+        description: "Har qanday tadbir va ofis uchun mos klassik qora ko‘ylak.",
+        img1: "https://www.mytheresa.com/image/1094/1238/100/8a/P01104687.jpg",
+       
+      },
+      {
+        id: 8,
+        name: "Oversize Blazer",
+        price: 720000,
+        oldPrice: 850000,
+        category: "Palto",
+        material: "65% Jun, 35% Viskoza",
+        colors: ["#E6D5C3", "#755743", "#30251D"],
+        sizes: ["S", "M", "L"],
+        rating: 4.9,
+        description: "Zamonaviy erkin bichimli kuzgi oversize jaket-blazer.",
+        img1: "https://www.mytheresa.com/image/1094/1238/100/9d/P01052127.jpg",
+        
+      },
+      {
+        id: 9,
+        name: "Autumn Wide Leg Pants",
+        price: 390000,
+        oldPrice: null,
+        category: "Shim",
+        material: "Zich Kuzgi Tvid va Paxta",
+        colors: ["#E6D5C3", "#30251D", "#755743"],
+        sizes: ["XS", "S", "M", "L"],
+        rating: 4.7,
+        description: "Qomatni chiroyli ko‘rsatuvchi baland belli keng shim.",
+        img1: "https://alm-basket-cdn-03.geobasket.net/vol18253/part1825360/1825360191/images/big/1.webp?picsUpdate=3",
+        
+      },
+      {
+        id: 10,
+        name: "Beige Knit Set",
+        price: 680000,
+        oldPrice: 790000,
+        category: "Sviter",
+        material: "100% Tabiiy Trikotaj",
+        colors: ["#E6D5C3", "#F8F3EB"],
+        sizes: ["S", "M", "L"],
+        rating: 5.0,
+        description: "Sviter va yubkadan iborat hashamatli qaymoqrang to‘plam.",
+        img1: "https://www.mytheresa.com/image/1094/1238/100/ae/P01216864.jpg?image_c_version=2026-08-13T06%3A02%3A46.333Z",
+        
+      },
+      {
+        id: 11,
+        name: "Long Winter-Style Cardigan",
+        price: 450000,
+        oldPrice: 520000,
+        category: "Kardigan",
+        material: "85% Jun, 15% Poliamid",
+        colors: ["#755743", "#E6D5C3"],
+        sizes: ["S", "M", "L", "XL"],
+        rating: 4.8,
+        description: "Tizzadan pastga tushuvchi issiq va qulay uzun kardigan.",
+        img1: "https://www.mytheresa.com/image/1094/1238/100/fe/P01126414.jpg",
+       
+      },
+      {
+        id: 12,
+        name: "Elegant Skirt",
+        price: 350000,
+        oldPrice: null,
+        category: "Ko‘ylak",
+        material: "Plisse va Atlas Viskoza",
+        colors: ["#755743", "#E6D5C3", "#30251D"],
+        sizes: ["XS", "S", "M", "L"],
+        rating: 4.8,
+        description: "Har bir qadamda nafis to‘lqinlanuvchi kuzgi midi yubka.",
+        img1: "https://www.mytheresa.com/image/1094/1238/100/e9/P01072762.jpg",
+        
+      },
+      {
+        id: 13,
+        name: "Casual Autumn Jacket",
+        price: 610000,
+        oldPrice: 700000,
+        category: "Palto",
+        material: "Zamsha va Paxta Astari",
+        colors: ["#755743", "#E6D5C3"],
+        sizes: ["S", "M", "L"],
+        rating: 4.7,
+        description: "Kundalik sayrlar uchun qulay va zamonaviy zamsha kurtka.",
+        img1: "https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=700&q=80",
+        
+      },
+      {
+        id: 14,
+        name: "Premium Long Coat",
+        price: 1450000,
+        oldPrice: 1690000,
+        category: "Palto",
+        material: "90% Merinos Juni, 10% Kashmir",
+        colors: ["#30251D", "#755743", "#E6D5C3"],
+        sizes: ["S", "M", "L", "XL"],
+        rating: 5.0,
+        description: "Qo‘l mehnati bilan tikilgan eksklyuziv uzun premium palto.",
+        img1: "https://images.unsplash.com/photo-1539533018447-63fcce2678e3?auto=format&fit=crop&w=700&q=80",
+        img2: "https://images.unsplash.com/photo-1539533018447-63fcce2678e3?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: 15,
+        name: "Minimalist Hijab Outfit",
+        price: 750000,
+        oldPrice: 880000,
+        category: "Hijobli kiyimlar",
+        material: "Tabiiy Zig‘ir va Paxta",
+        colors: ["#E6D5C3", "#755743", "#F8F3EB"],
+        sizes: ["S", "M", "L", "XL"],
+        rating: 5.0,
+        description: "Keng bichimli uzun tunika va shimlardan iborat nafis to‘plam.",
+        img1: "https://images.uzum.uz/db9hpovqc89s73flbiug/t_product_540_high.jpg",
+       
+      },
+      {
+        id: 16,
+        name: "Brown Autumn Hoodie",
+        price: 390000,
+        oldPrice: null,
+        category: "Sviter",
+        material: "100% Qalin Organik Paxta",
+        colors: ["#755743", "#30251D", "#E6D5C3"],
+        sizes: ["XS", "S", "M", "L", "XL"],
+        rating: 4.8,
+        description: "Ichki qismi mayin flisli issiq shokolad rangidagi xudi.",
+        img1: "https://www.mytheresa.com/image/1094/1238/100/27/P01092094.jpg",
+       
+      },
+      {
+        id: 17,
+        name: "Classic Women's Suit",
+        price: 980000,
+        oldPrice: 1150000,
+        category: "Shim",
+        material: "Premium Italiya Juni",
+        colors: ["#30251D", "#E6D5C3", "#755743"],
+        sizes: ["XS", "S", "M", "L"],
+        rating: 4.9,
+        description: "Pidjak va klassik shimlardan iborat mukammal ikkilik kostyum.",
+        img1: "https://images.uzum.uz/db5ld42jv54c73euip20/t_product_540_high.jpg",
+      
+      },
+      {
+        id: 18,
+        name: "Soft Beige Vest",
+        price: 340000,
+        oldPrice: null,
+        category: "Kardigan",
+        material: "To‘qilgan Merinos Juni",
+        colors: ["#E6D5C3", "#F8F3EB", "#755743"],
+        sizes: ["XS", "S", "M", "L"],
+        rating: 4.7,
+        description: "Ko‘ylak ustidan kiyish uchun zamonaviy to‘qilgan nimcha.",
+        img1: "https://images.uzum.uz/dakm8184u16t4d1rdl60/t_product_540_high.jpg",
+        
+      },
+      {
+        id: 19,
+        name: "Autumn Knit Dress",
+        price: 560000,
+        oldPrice: 640000,
+        category: "Hijobli kiyimlar",
+        material: "Elastik Kashmir Trikotaj",
+        colors: ["#755743", "#E6D5C3", "#30251D"],
+        sizes: ["S", "M", "L", "XL"],
+        rating: 4.9,
+        description: "Uzun yengli, yopiq va o‘ta qulay to‘qilgan maxi ko‘ylak.",
+        img1: "https://images.uzum.uz/dc0ab20ncjuc73edvpj0/t_product_high.jpg",
+        
+      },
+      {
+        id: 20,
+        name: "Casual Denim Jacket",
+        price: 590000,
+        oldPrice: null,
+        category: "Palto",
+        material: "100% Zich Paxta Denim",
+        colors: ["#755743", "#E6D5C3"],
+        sizes: ["XS", "S", "M", "L"],
+        rating: 4.8,
+        description: "Kuzgi iliq kunlar uchun karamel rangidagi zamonaviy jinsi kurtka.",
+        img1: "https://www.mytheresa.com/image/1094/1238/100/e3/P01250971.jpg?image_c_version=2026-09-25T11%3A35%3A13.227Z",
+    
+      },
+      {
+        id: 21,
+        name: "Elegant Scarf",
+        price: 180000,
+        oldPrice: 220000,
+        category: "Aksessuarlar",
+        material: "70% Kashmir, 30% Ipak",
+        colors: ["#E6D5C3", "#755743", "#F8F3EB"],
+        sizes: ["One Size"],
+        rating: 4.9,
+        description: "Palto va trenchlar bilan mukammal moslashuvchi yumshoq sharf.",
+        img1: "https://images.unsplash.com/photo-1520903920243-00d872a2d1c9?auto=format&fit=crop&w=700&q=80",
+        
+      },
+      {
+        id: 22,
+        name: "Autumn Leather Bag",
+        price: 520000,
+        oldPrice: 620000,
+        category: "Aksessuarlar",
+        material: "100% Tabiiy Eko-Charm",
+        colors: ["#755743", "#30251D", "#E6D5C3"],
+        sizes: ["One Size"],
+        rating: 5.0,
+        description: "Oltin rangli furniturali minimalist kuzgi ayollar sumkasi.",
+        img1: "https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=700&q=80",
+       
+      },
+      {
+        id: 23,
+        name: "Warm Knit Hat",
+        price: 150000,
+        oldPrice: null,
+        category: "Aksessuarlar",
+        material: "100% Merinos Juni",
+        colors: ["#E6D5C3", "#755743", "#30251D"],
+        sizes: ["One Size"],
+        rating: 4.8,
+        description: "Sovuq shamoldan himoyalovchi mayin to‘qilgan kuzgi shapka.",
+        img1: "https://images.unsplash.com/photo-1576871337632-b9aef4c17ab9?auto=format&fit=crop&w=700&q=80",
+    
+      },
+      {
+        id: 24,
+        name: "Premium Autumn Boots",
+        price: 850000,
+        oldPrice: 990000,
+        category: "Aksessuarlar",
+        material: "100% Tabiiy Charm",
+        colors: ["#30251D", "#755743"],
+        sizes: ["36", "37", "38", "39", "40"],
+        rating: 4.9,
+        description: "Qulay poshnali, tabiiy charmdan ishlangan nafis kuzgi etik.",
+        img1: "https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=700&q=80",
+      
+      }
+    ];
+
+    const REVIEWS = [
+      {
+        name: "Madina Karimova",
+        role: "Toshkent",
+        avatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80",
+        text: "Classic Beige Trench Coat buyurtma qildim. Matosi shu qadar sifatli va bichimi mukammalki, xuddi maxsus men uchun tikilgandek! Yetkazib berish ham juda tez."
+      },
+      {
+        name: "Nilufar Tursunova",
+        role: "Samarqand",
+        avatar: "https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?auto=format&fit=crop&w=200&q=80",
+        text: "Premium Cashmere Sweater va Autumn Leather Bag oldim. Ranglari kuzgi tabiatdek iliq va estetik. AUTUMN STYLE mening eng sevimli brendimga aylandi!"
+      },
+      {
+        name: "Sevara Alimova",
+        role: "Buxoro",
+        avatar: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=200&q=80",
+        text: "Minimalist Hijab Outfit juda ham nafis va qulay ekan. Mato nafas oladi, ko‘rinishi esa juda hashamatli. Barcha dugonalarimga tavsiya qildim."
+      },
+      {
+        name: "Dilnoza Raximova",
+        role: "Farg‘ona",
+        avatar: "https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?auto=format&fit=crop&w=200&q=80",
+        text: "Autumn Wool Coat sifati kutganimdan ham a’lo chiqdi. Qadoqlanishi ham juda chiroyli, sovg‘a uchun ham ideal tanlov ekan."
+      }
+    ];
+
+    // ---------------------------------------------------------
+    // 2. APPLICATION STATE
+    // ---------------------------------------------------------
+    let cart = [];
+    let wishlist = new Set();
+    let activeCategory = "Barcha kiyimlar";
+    let activePriceRange = "all";
+    let searchQuery = "";
+    let carouselIndex = 0;
+    let carouselTimer = null;
+    let reviewStartIndex = 0;
+
+    // Helper: Format UZS Currency
+    function formatUZS(num) {
+      return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " so‘m";
+    }
+
+    // Helper: Toast Notification
+    function showToast(message, type = "success") {
+      const container = document.getElementById("toast-container");
+      const toast = document.createElement("div");
+      const bgClass = type === "error" ? "bg-red-900 text-white" : "bg-darkbrown text-cream border border-brown/40";
+      toast.className = `${bgClass} pointer-events-auto px-4 py-3 rounded-2xl shadow-xl text-xs sm:text-sm font-medium flex items-center gap-2.5 transform transition-all duration-300 translate-y-4 opacity-0`;
+      toast.innerHTML = `
+        <span>${type === "error" ? "⚠️" : "🍂"}</span>
+        <span>${message}</span>
+      `;
+      container.appendChild(toast);
+
+      requestAnimationFrame(() => {
+        toast.classList.remove("translate-y-4", "opacity-0");
+      });
+
+      setTimeout(() => {
+        toast.classList.add("translate-y-4", "opacity-0");
+        setTimeout(() => toast.remove(), 300);
+      }, 3200);
+    }
+
+    // ---------------------------------------------------------
+    // 3. AUTOMATIC CAROUSEL LOGIC
+    // ---------------------------------------------------------
+    function renderCarousel() {
+      const track = document.getElementById("carousel-track");
+      const dotsContainer = document.getElementById("carousel-dots");
+
+      track.innerHTML = CAROUSEL_SLIDES.map((slide, idx) => `
+        <div class="carousel-slide shrink-0 w-full sm:w-[calc(50%-10px)] lg:w-[calc(33.333%-14px)] group relative rounded-3xl overflow-hidden aspect-[4/5] bg-beige shadow-soft cursor-pointer" onclick="quickFilterCategory('${slide.category}')">
+          <img
+            src="${slide.image}"
+            onerror="this.src='https://placehold.co/700x900/E6D5C3/30251D?text=${encodeURIComponent(slide.title)}'"
+            alt="${slide.title}"
+            class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-darkbrown/85 via-darkbrown/20 to-transparent"></div>
+          <div class="absolute top-4 left-4">
+            <span class="px-3 py-1 rounded-full bg-cream/90 backdrop-blur-xs text-[10px] font-bold tracking-widest text-darkbrown uppercase">${slide.tag}</span>
+          </div>
+          <div class="absolute bottom-5 left-5 right-5 text-cream">
+            <h3 class="font-serif text-2xl font-bold leading-snug">${slide.title}</h3>
+            <p class="text-xs text-beige mt-1">${slide.subtitle}</p>
+            <span class="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-cream mt-3 group-hover:translate-x-1 transition-transform">
+              Ko‘rish →
+            </span>
+          </div>
+        </div>
+      `).join("");
+
+      dotsContainer.innerHTML = CAROUSEL_SLIDES.map((_, idx) => `
+        <button aria-label="Slayd ${idx + 1}" onclick="goToSlide(${idx})" class="carousel-dot h-2.5 rounded-full transition-all ${idx === 0 ? "w-8 bg-darkbrown" : "w-2.5 bg-brown/30 hover:bg-brown/60"}"></button>
+      `).join("");
+    }
+
+    function getVisibleSlidesCount() {
+      if (window.innerWidth >= 1024) return 3;
+      if (window.innerWidth >= 640) return 2;
+      return 1;
+    }
+
+    function updateCarouselPosition() {
+      const track = document.getElementById("carousel-track");
+      const slides = track.children;
+      if (!slides.length) return;
+
+      const visibleCount = getVisibleSlidesCount();
+      const maxIndex = Math.max(0, CAROUSEL_SLIDES.length - visibleCount);
+      if (carouselIndex > maxIndex) carouselIndex = 0;
+      if (carouselIndex < 0) carouselIndex = maxIndex;
+
+      const slideWidth = slides[0].getBoundingClientRect().width;
+      const gap = 20;
+      track.style.transform = `translateX(-${carouselIndex * (slideWidth + gap)}px)`;
+
+      document.querySelectorAll(".carousel-dot").forEach((dot, idx) => {
+        if (idx === carouselIndex) {
+          dot.className = "carousel-dot h-2.5 w-8 rounded-full bg-darkbrown transition-all";
+        } else {
+          dot.className = "carousel-dot h-2.5 w-2.5 rounded-full bg-brown/30 hover:bg-brown/60 transition-all";
+        }
+      });
+    }
+
+    function nextSlide() {
+      const visibleCount = getVisibleSlidesCount();
+      const maxIndex = CAROUSEL_SLIDES.length - visibleCount;
+      carouselIndex = carouselIndex >= maxIndex ? 0 : carouselIndex + 1;
+      updateCarouselPosition();
+    }
+
+    function prevSlide() {
+      const visibleCount = getVisibleSlidesCount();
+      const maxIndex = CAROUSEL_SLIDES.length - visibleCount;
+      carouselIndex = carouselIndex <= 0 ? maxIndex : carouselIndex - 1;
+      updateCarouselPosition();
+    }
+
+    function goToSlide(index) {
+      carouselIndex = index;
+      updateCarouselPosition();
+      restartCarouselAutoplay();
+    }
+
+    function startCarouselAutoplay() {
+      carouselTimer = setInterval(nextSlide, 3800);
+    }
+
+    function restartCarouselAutoplay() {
+      clearInterval(carouselTimer);
+      startCarouselAutoplay();
+    }
+
+    // ---------------------------------------------------------
+    // 4. CATEGORY SECTION RENDERING
+    // ---------------------------------------------------------
+    function renderCategories() {
+      const grid = document.getElementById("categories-grid");
+      grid.innerHTML = CATEGORIES.map(cat => `
+        <div onclick="quickFilterCategory('${cat.filterKey}')" class="category-card group relative rounded-3xl overflow-hidden aspect-[3/4] cursor-pointer shadow-soft bg-beige">
+          <img
+            src="${cat.image}"
+            onerror="this.src='https://placehold.co/600x800/E6D5C3/30251D?text=${encodeURIComponent(cat.name)}'"
+            alt="${cat.name}"
+            class="w-full h-full object-cover"
+          />
+          <div class="category-overlay absolute inset-0"></div>
+          <div class="absolute inset-x-4 bottom-4 sm:inset-x-5 sm:bottom-5 text-cream">
+            <span class="text-[10px] sm:text-xs uppercase tracking-widest text-beige/90 font-medium">${cat.count}</span>
+            <h3 class="font-serif text-lg sm:text-2xl font-bold mt-0.5 leading-tight">${cat.name}</h3>
+            <div class="category-explore-btn mt-2.5">
+              <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-cream text-darkbrown text-xs font-semibold shadow-sm">
+                Explore <span>→</span>
+              </span>
+            </div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    // ---------------------------------------------------------
+    // 5. PRODUCT CATALOG, FILTERING & SEARCH
+    // ---------------------------------------------------------
+    function getFilteredProducts() {
+      return PRODUCTS.filter(product => {
+        const matchesCategory = activeCategory === "Barcha kiyimlar" || product.category === activeCategory;
+        const matchesSearch =
+          product.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+          product.material.toLowerCase().includes(searchQuery.toLowerCase()) ||
+          product.category.toLowerCase().includes(searchQuery.toLowerCase());
+
+        let matchesPrice = true;
+        if (activePriceRange === "under-200") matchesPrice = product.price <= 200000;
+        else if (activePriceRange === "200-500") matchesPrice = product.price > 200000 && product.price <= 500000;
+        else if (activePriceRange === "500-1000") matchesPrice = product.price > 500000 && product.price <= 1000000;
+        else if (activePriceRange === "over-1000") matchesPrice = product.price > 1000000;
+
+        return matchesCategory && matchesSearch && matchesPrice;
+      });
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById("products-grid");
+      const emptyState = document.getElementById("no-products-found");
+      const countEl = document.getElementById("visible-products-count");
+      const filtered = getFilteredProducts();
+
+      countEl.textContent = filtered.length;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = "";
+        emptyState.classList.remove("hidden");
+        return;
+      }
+
+      emptyState.classList.add("hidden");
+      grid.innerHTML = filtered.map(p => {
+        const isWished = wishlist.has(p.id);
+        const discountBadge = p.oldPrice
+          ? `<span class="px-2.5 py-1 rounded-full bg-brown text-cream text-[10px] font-bold tracking-wider uppercase">Sale</span>`
+          : "";
+
+        const colorDots = p.colors.map(hex => `
+          <span class="w-3.5 h-3.5 rounded-full border border-darkbrown/20 inline-block" style="background-color: ${hex}"></span>
+        `).join("");
+
+        return `
+          <article class="product-card bg-white rounded-2xl sm:rounded-3xl overflow-hidden border border-beige/70 shadow-soft flex flex-col justify-between">
+            <div>
+              <!-- Image Container with Secondary Hover Crossfade -->
+              <div class="relative aspect-[3/4] overflow-hidden bg-sand">
+                <img
+                  src="${p.img1}"
+                  onerror="this.src='https://placehold.co/600x800/E6D5C3/30251D?text=${encodeURIComponent(p.name)}'"
+                  alt="${p.name}"
+                  class="product-img-primary w-full h-full object-cover"
+                />
+                <img
+                  src="${p.img2}"
+                  onerror="this.style.display='none'"
+                  alt="${p.name} alternate view"
+                  class="product-img-secondary absolute inset-0 w-full h-full object-cover opacity-0"
+                />
+
+                <!-- Top Badges & Wishlist Heart -->
+                <div class="absolute top-2.5 left-2.5 right-2.5 sm:top-3.5 sm:left-3.5 sm:right-3.5 flex items-center justify-between">
+                  <div>${discountBadge}</div>
+                  <button
+                    onclick="toggleWishlist(${p.id})"
+                    aria-label="Sevimlilarga qo‘shish"
+                    class="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white/90 backdrop-blur-xs hover:bg-white flex items-center justify-center shadow-xs transition transform active:scale-90"
+                  >
+                    <svg class="w-4 h-4 sm:w-4.5 sm:h-4.5 ${isWished ? "text-red-600 fill-red-600" : "text-darkbrown"}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                    </svg>
+                  </button>
+                </div>
+
+                <!-- Hover Quick Add to Cart Bar -->
+                <div class="quick-add-bar hidden sm:block absolute inset-x-3 bottom-3">
+                  <button
+                    onclick="addToCart(${p.id})"
+                    class="w-full py-2.5 rounded-full bg-darkbrown/95 hover:bg-brown text-cream text-xs font-semibold tracking-wider uppercase shadow-md transition"
+                  >
+                    + Add to Cart
+                  </button>
+                </div>
+              </div>
+
+              <!-- Product Details -->
+              <div class="p-3 sm:p-5 space-y-2">
+                <div class="flex items-center justify-between gap-1 text-[11px] text-brown">
+                  <span class="truncate">${p.category}</span>
+                  <span class="font-semibold text-darkbrown shrink-0">⭐ ${p.rating.toFixed(1)}</span>
+                </div>
+
+                <h3 class="font-serif text-sm sm:text-lg font-bold text-darkbrown leading-snug line-clamp-1" title="${p.name}">
+                  ${p.name}
+                </h3>
+
+                <p class="text-[11px] sm:text-xs text-brown/90 line-clamp-2 leading-relaxed">
+                  ${p.description}
+                </p>
+
+                <!-- Material & Sizes -->
+                <div class="pt-1 space-y-1 text-[10px] sm:text-[11px] text-brown">
+                  <p class="truncate"><strong class="text-darkbrown">Material:</strong> ${p.material}</p>
+                  <div class="flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-1">${colorDots}</div>
+                    <span class="text-darkbrown/80 font-medium">${p.sizes.join(" · ")}</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Price & Action Buttons -->
+            <div class="px-3 pb-3.5 sm:px-5 sm:pb-5 pt-1 space-y-2.5">
+              <div class="flex flex-wrap items-baseline gap-1.5">
+                <span class="font-serif text-sm sm:text-lg font-bold text-darkbrown">${formatUZS(p.price)}</span>
+                ${p.oldPrice ? `<span class="text-[10px] sm:text-xs text-brown/60 line-through">${formatUZS(p.oldPrice)}</span>` : ""}
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 sm:gap-2">
+                <button
+                  onclick="addToCart(${p.id})"
+                  class="py-2 px-2.5 rounded-full bg-sand hover:bg-beige text-darkbrown text-[11px] sm:text-xs font-semibold transition text-center"
+                >
+                  Add to Cart
+                </button>
+                <button
+                  onclick="openBuyNowModal(${p.id})"
+                  class="py-2 px-2.5 rounded-full bg-darkbrown hover:bg-brown text-cream text-[11px] sm:text-xs font-semibold transition text-center"
+                >
+                  Buy Now
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function quickFilterCategory(categoryName) {
+      activeCategory = categoryName;
+      document.querySelectorAll(".filter-tab").forEach(btn => {
+        if (btn.dataset.filter === categoryName) {
+          btn.className = "filter-tab active px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap transition bg-darkbrown text-cream shadow-xs";
+        } else {
+          btn.className = "filter-tab px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap transition bg-white text-darkbrown border border-beige hover:border-brown";
+        }
+      });
+      renderProducts();
+      document.getElementById("products-section").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function resetAllFilters() {
+      activeCategory = "Barcha kiyimlar";
+      activePriceRange = "all";
+      searchQuery = "";
+      document.getElementById("catalog-search-input").value = "";
+      document.getElementById("price-filter-select").value = "all";
+      quickFilterCategory("Barcha kiyimlar");
+    }
+
+    // ---------------------------------------------------------
+    // 6. WISHLIST & SHOPPING CART FUNCTIONALITY
+    // ---------------------------------------------------------
+    function toggleWishlist(productId) {
+      const product = PRODUCTS.find(p => p.id === productId);
+      if (!product) return;
+
+      if (wishlist.has(productId)) {
+        wishlist.delete(productId);
+        showToast(`${product.name} sevimlilardan olib tashlandi.`);
+      } else {
+        wishlist.add(productId);
+        showToast(`${product.name} sevimlilarga qo‘shildi!`);
+      }
+      document.getElementById("wishlist-count-badge").textContent = wishlist.size;
+      renderProducts();
+    }
+
+    function addToCart(productId) {
+      const product = PRODUCTS.find(p => p.id === productId);
+      if (!product) return;
+
+      const existing = cart.find(item => item.id === productId);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ ...product, qty: 1 });
+      }
+      updateCartUI();
+      showToast(`"${product.name}" savatga qo‘shildi!`);
+    }
+
+    function changeCartQty(productId, delta) {
+      const item = cart.find(i => i.id === productId);
+      if (!item) return;
+
+      item.qty += delta;
+      if (item.qty <= 0) {
+        cart = cart.filter(i => i.id !== productId);
+      }
+      updateCartUI();
+    }
+
+    function removeFromCart(productId) {
+      cart = cart.filter(i => i.id !== productId);
+      updateCartUI();
+      showToast("Mahsulot savatdan o‘chirildi.");
+    }
+
+    function updateCartUI() {
+      const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+      const totalPrice = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+
+      document.getElementById("cart-count-badge").textContent = totalQty;
+      document.getElementById("drawer-cart-count").textContent = totalQty;
+      document.getElementById("cart-total-price").textContent = formatUZS(totalPrice);
+
+      const container = document.getElementById("cart-items-container");
+      const footer = document.getElementById("cart-footer");
+
+      if (cart.length === 0) {
+        footer.classList.add("hidden");
+        container.innerHTML = `
+          <div class="h-full flex flex-col items-center justify-center text-center py-16">
+            <div class="w-16 h-16 rounded-full bg-sand flex items-center justify-center text-3xl mb-4">🛍️</div>
+            <h4 class="font-serif text-2xl font-bold text-darkbrown">Empty Cart</h4>
+            <p class="text-sm text-brown mt-1.5 max-w-xs">Savatingiz hozircha bo‘sh. Kuzgi kolleksiyadan o‘zingizga yoqqan kiyimni tanlang.</p>
+            <button onclick="closeCartDrawer()" class="mt-6 px-6 py-2.5 rounded-full bg-darkbrown text-cream text-xs font-semibold uppercase tracking-wider hover:bg-brown transition">
+              Xaridni boshlash
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      footer.classList.remove("hidden");
+      container.innerHTML = cart.map(item => `
+        <div class="flex gap-3.5 bg-white p-3.5 rounded-2xl border border-beige/80 shadow-xs">
+          <img src="${item.img1}" alt="${item.name}" class="w-20 h-24 rounded-xl object-cover bg-sand shrink-0" />
+          <div class="flex-1 flex flex-col justify-between">
+            <div class="flex items-start justify-between gap-2">
+              <h4 class="font-serif text-sm font-bold text-darkbrown leading-snug">${item.name}</h4>
+              <button onclick="removeFromCart(${item.id})" aria-label="O‘chirish" class="text-brown/60 hover:text-red-700 text-xs p-1">✕</button>
+            </div>
+            <p class="text-xs font-semibold text-brown">${formatUZS(item.price)}</p>
+            <div class="flex items-center justify-between mt-2">
+              <div class="inline-flex items-center rounded-full bg-cream border border-beige">
+                <button onclick="changeCartQty(${item.id}, -1)" class="w-7 h-7 flex items-center justify-center text-darkbrown font-bold hover:bg-beige rounded-l-full">–</button>
+                <span class="px-3 text-xs font-bold text-darkbrown">${item.qty}</span>
+                <button onclick="changeCartQty(${item.id}, 1)" class="w-7 h-7 flex items-center justify-center text-darkbrown font-bold hover:bg-beige rounded-r-full">+</button>
+              </div>
+              <span class="text-xs font-bold text-darkbrown">${formatUZS(item.price * item.qty)}</span>
+            </div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function openCartDrawer() {
+      document.getElementById("cart-drawer").classList.remove("hidden");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeCartDrawer() {
+      document.getElementById("cart-drawer").classList.add("hidden");
+      document.body.style.overflow = "";
+    }
+
+    // ---------------------------------------------------------
+    // 7. BUY NOW / ORDER MODAL
+    // ---------------------------------------------------------
+    function openBuyNowModal(productId) {
+      const modal = document.getElementById("order-modal");
+      const modelInput = document.getElementById("order-model");
+      const successBox = document.getElementById("order-success-box");
+      successBox.classList.add("hidden");
+
+      if (productId) {
+        const product = PRODUCTS.find(p => p.id === productId);
+        if (product) {
+          modelInput.value = `${product.name} — ${formatUZS(product.price)}`;
+        }
+      } else if (cart.length > 0) {
+        const summary = cart.map(i => `${i.name} (x${i.qty})`).join(", ");
+        const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+        modelInput.value = `${summary} | Jami: ${formatUZS(total)}`;
+      }
+
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeOrderModal() {
+      const modal = document.getElementById("order-modal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+      document.body.style.overflow = "";
+    }
+
+    // ---------------------------------------------------------
+    // 8. REGISTRATION / LOGIN / FORGOT PASSWORD MODAL
+    // ---------------------------------------------------------
+    function openAuthModal(defaultTab = "register") {
+      const modal = document.getElementById("auth-modal");
+      switchAuthTab(defaultTab);
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeAuthModal() {
+      const modal = document.getElementById("auth-modal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+      document.body.style.overflow = "";
+    }
+
+    function switchAuthTab(tab) {
+      const msgBox = document.getElementById("auth-message");
+      msgBox.classList.add("hidden");
+
+      const forms = {
+        register: document.getElementById("register-form"),
+        login: document.getElementById("login-form"),
+        forgot: document.getElementById("forgot-form")
+      };
+      const tabs = {
+        register: document.getElementById("tab-register"),
+        login: document.getElementById("tab-login"),
+        forgot: document.getElementById("tab-forgot")
+      };
+      const titles = {
+        register: "Create Account",
+        login: "Welcome Back — Login",
+        forgot: "Forgot Password"
+      };
+
+      document.getElementById("auth-modal-title").textContent = titles[tab];
+
+      Object.keys(forms).forEach(key => {
+        if (key === tab) {
+          forms[key].classList.remove("hidden");
+          tabs[key].className = "py-2 rounded-full text-xs font-semibold bg-darkbrown text-cream transition";
+        } else {
+          forms[key].classList.add("hidden");
+          tabs[key].className = "py-2 rounded-full text-xs font-semibold text-darkbrown hover:bg-white/60 transition";
+        }
+      });
+    }
+
+    function showAuthFeedback(text, isError = true) {
+      const msgBox = document.getElementById("auth-message");
+      msgBox.textContent = text;
+      msgBox.className = isError
+        ? "mt-4 p-3.5 rounded-2xl text-xs font-medium bg-red-50 border border-red-200 text-red-800"
+        : "mt-4 p-3.5 rounded-2xl text-xs font-medium bg-emerald-50 border border-emerald-200 text-emerald-900";
+      msgBox.classList.remove("hidden");
+    }
+
+    // ---------------------------------------------------------
+    // 9. CUSTOMER REVIEWS CAROUSEL
+    // ---------------------------------------------------------
+    function renderReviews() {
+      const container = document.getElementById("reviews-container");
+      const count = window.innerWidth >= 768 ? 3 : 1;
+      const visibleReviews = [];
+
+      for (let i = 0; i < count; i++) {
+        visibleReviews.push(REVIEWS[(reviewStartIndex + i) % REVIEWS.length]);
+      }
+
+      container.innerHTML = visibleReviews.map(rev => `
+        <div class="bg-white p-6 sm:p-8 rounded-3xl border border-beige/80 shadow-soft flex flex-col justify-between space-y-5">
+          <div class="space-y-3">
+            <div class="text-amber-500 text-sm tracking-widest">⭐⭐⭐⭐⭐</div>
+            <p class="text-sm sm:text-base text-darkbrown/85 italic leading-relaxed">"${rev.text}"</p>
+          </div>
+          <div class="flex items-center gap-3.5 pt-3 border-t border-beige/60">
+            <img src="${rev.avatar}" onerror="this.src='https://placehold.co/100x100/E6D5C3/30251D?text=User'" alt="${rev.name}" class="w-12 h-12 rounded-full object-cover border border-beige" />
+            <div>
+              <h4 class="font-serif text-base font-bold text-darkbrown">${rev.name}</h4>
+              <p class="text-xs text-brown">${rev.role} · Tasdiqlangan xaridor</p>
+            </div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    // ---------------------------------------------------------
+    // 10. INFO MODAL (FAQ, DELIVERY, RETURN POLICY)
+    // ---------------------------------------------------------
+    function openInfoModal(type) {
+      const titleEl = document.getElementById("info-modal-title");
+      const bodyEl = document.getElementById("info-modal-body");
+      titleEl.textContent = type;
+
+      if (type === "FAQ") {
+        bodyEl.innerHTML = `
+          <p><strong>1. O‘lcham to‘g‘ri kelmasa almashtirish mumkinmi?</strong><br>Ha, 7 kun ichida boshqa o‘lchamga bepul almashtirib beramiz.</p>
+          <p><strong>2. To‘lov turlari qanday?</strong><br>Naqd pul, Click, Payme va Uzcard/Humo kartalari orqali to‘lash mumkin.</p>
+        `;
+      } else if (type === "Delivery") {
+        bodyEl.innerHTML = `
+          <p><strong>Toshkent shahri bo‘ylab:</strong> 24 soat ichida kuryer orqali yetkazib beriladi (500 000 so‘mdan yuqori buyurtmalarga BEPUL).</p>
+          <p><strong>Barcha viloyatlarga:</strong> BTS va Fargo pochta xizmatlari orqali 2–3 ish kunida yetkaziladi.</p>
+        `;
+      } else {
+        bodyEl.innerHTML = `
+          <p>Xarid qilingan kiyim yorlig‘i saqlangan va kiyilmagan holatda bo‘lsa, 7 kalendar kuni ichida qaytarish yoki boshqa modelga almashtirish kafolatlanadi.</p>
+        `;
+      }
+
+      const modal = document.getElementById("info-modal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeInfoModal() {
+      const modal = document.getElementById("info-modal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    // Mobile Menu Helpers
+    function closeMobileMenu() {
+      document.getElementById("mobile-drawer").classList.add("hidden");
+      document.body.style.overflow = "";
+    }
+
+    // ---------------------------------------------------------
+    // 11. EVENT LISTENERS & INITIALIZATION
+    // ---------------------------------------------------------
+    document.addEventListener("DOMContentLoaded", () => {
+      // Initial Renders
+      renderCarousel();
+      startCarouselAutoplay();
+      renderCategories();
+      renderProducts();
+      updateCartUI();
+      renderReviews();
+
+      // Carousel Controls
+      document.getElementById("carousel-next").addEventListener("click", () => {
+        nextSlide();
+        restartCarouselAutoplay();
+      });
+      document.getElementById("carousel-prev").addEventListener("click", () => {
+        prevSlide();
+        restartCarouselAutoplay();
+      });
+
+      const carouselEl = document.getElementById("fashion-carousel");
+      carouselEl.addEventListener("mouseenter", () => clearInterval(carouselTimer));
+      carouselEl.addEventListener("mouseleave", startCarouselAutoplay);
+
+      window.addEventListener("resize", () => {
+        updateCarouselPosition();
+        renderReviews();
+      });
+
+      // Reviews Controls
+      document.getElementById("review-next").addEventListener("click", () => {
+        reviewStartIndex = (reviewStartIndex + 1) % REVIEWS.length;
+        renderReviews();
+      });
+      document.getElementById("review-prev").addEventListener("click", () => {
+        reviewStartIndex = (reviewStartIndex - 1 + REVIEWS.length) % REVIEWS.length;
+        renderReviews();
+      });
+
+      // Category Tabs
+      document.querySelectorAll(".filter-tab").forEach(tab => {
+        tab.addEventListener("click", () => {
+          quickFilterCategory(tab.dataset.filter);
+        });
+      });
+
+      // Catalog Search & Price Filter
+      document.getElementById("catalog-search-input").addEventListener("input", (e) => {
+        searchQuery = e.target.value;
+        renderProducts();
+      });
+
+      document.getElementById("price-filter-select").addEventListener("change", (e) => {
+        activePriceRange = e.target.value;
+        renderProducts();
+      });
+
+      // Navbar Search Bar Toggle
+      document.getElementById("nav-search-toggle").addEventListener("click", () => {
+        const bar = document.getElementById("nav-search-bar");
+        bar.classList.toggle("hidden");
+        if (!bar.classList.contains("hidden")) {
+          document.getElementById("nav-search-input").focus();
+        }
+      });
+
+      document.getElementById("nav-search-go").addEventListener("click", () => {
+        const val = document.getElementById("nav-search-input").value;
+        searchQuery = val;
+        document.getElementById("catalog-search-input").value = val;
+        renderProducts();
+        document.getElementById("products-section").scrollIntoView({ behavior: "smooth" });
+      });
+
+      document.getElementById("nav-search-input").addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+          document.getElementById("nav-search-go").click();
+        }
+      });
+
+      // Mobile Drawer Listeners
+      document.getElementById("mobile-menu-btn").addEventListener("click", () => {
+        document.getElementById("mobile-drawer").classList.remove("hidden");
+        document.body.style.overflow = "hidden";
+      });
+      document.getElementById("close-mobile-drawer").addEventListener("click", closeMobileMenu);
+      document.getElementById("mobile-drawer-backdrop").addEventListener("click", closeMobileMenu);
+      document.querySelectorAll(".mobile-nav-link").forEach(link => {
+        link.addEventListener("click", closeMobileMenu);
+      });
+
+      // Cart Drawer Listeners
+      document.getElementById("open-cart-btn").addEventListener("click", openCartDrawer);
+      document.getElementById("close-cart-btn").addEventListener("click", closeCartDrawer);
+      document.getElementById("cart-backdrop").addEventListener("click", closeCartDrawer);
+      document.getElementById("checkout-cart-btn").addEventListener("click", () => {
+        closeCartDrawer();
+        openBuyNowModal(null);
+      });
+
+      // Order Modal Listeners
+      document.getElementById("close-order-modal").addEventListener("click", closeOrderModal);
+      document.getElementById("order-backdrop").addEventListener("click", closeOrderModal);
+
+      document.getElementById("buy-now-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const fname = document.getElementById("order-fname").value.trim();
+        const lname = document.getElementById("order-lname").value.trim();
+        const phone = document.getElementById("order-phone").value.trim();
+        const address = document.getElementById("order-address").value.trim();
+
+        if (!fname || !lname || !phone || !address) {
+          showToast("Iltimos, barcha majburiy maydonlarni to‘ldiring.", "error");
+          return;
+        }
+
+        const successBox = document.getElementById("order-success-box");
+        successBox.classList.remove("hidden");
+        showToast("Your order has been successfully submitted!");
+
+        // Clear cart if order came from cart
+        if (document.getElementById("order-model").value.includes("Jami:")) {
+          cart = [];
+          updateCartUI();
+        }
+
+        setTimeout(() => {
+          e.target.reset();
+          closeOrderModal();
+        }, 1800);
+      });
+
+      // Auth Modal Listeners
+      document.getElementById("open-auth-btn").addEventListener("click", () => openAuthModal("register"));
+      document.getElementById("close-auth-modal").addEventListener("click", closeAuthModal);
+      document.getElementById("auth-backdrop").addEventListener("click", closeAuthModal);
+
+      // Register Validation
+      document.getElementById("register-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const fname = document.getElementById("reg-fname").value.trim();
+        const lname = document.getElementById("reg-lname").value.trim();
+        const phone = document.getElementById("reg-phone").value.trim();
+        const email = document.getElementById("reg-email").value.trim();
+        const username = document.getElementById("reg-username").value.trim();
+        const password = document.getElementById("reg-password").value;
+        const confirm = document.getElementById("reg-confirm").value;
+
+        if (!fname || !lname || !phone || !email || !username || !password || !confirm) {
+          showAuthFeedback("Barcha maydonlarni to‘ldirish shart!");
+          return;
+        }
+
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailRegex.test(email)) {
+          showAuthFeedback("Email manzili noto‘g‘ri formatda kiritilgan.");
+          return;
+        }
+
+        const phoneRegex = /^\+?[0-9\s\-()]{9,18}$/;
+        if (!phoneRegex.test(phone)) {
+          showAuthFeedback("Telefon raqami formati noto‘g‘ri (Masalan: +998901234567).");
+          return;
+        }
+
+        if (password.length < 6) {
+          showAuthFeedback("Parol kamida 6 ta belgidan iborat bo‘lishi kerak.");
+          return;
+        }
+
+        if (password !== confirm) {
+          showAuthFeedback("Password va Confirm Password bir xil bo‘lishi shart!");
+          return;
+        }
+
+        showAuthFeedback(`Tabriklaymiz, ${fname}! Ro‘yxatdan o‘tish muvaffaqiyatli yakunlandi.`, false);
+        document.getElementById("auth-btn-label").textContent = fname;
+        showToast(`Xush kelibsiz, ${fname}! Akkaunt yaratildi.`);
+
+        setTimeout(() => {
+          e.target.reset();
+          closeAuthModal();
+        }, 1600);
+      });
+
+      // Login Validation
+      document.getElementById("login-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const identity = document.getElementById("login-identity").value.trim();
+        const password = document.getElementById("login-password").value;
+
+        if (!identity || !password) {
+          showAuthFeedback("Email/Username va parolni kiriting.");
+          return;
+        }
+
+        showAuthFeedback("Tizimga muvaffaqiyatli kirdingiz!", false);
+        document.getElementById("auth-btn-label").textContent = identity.split("@")[0];
+        showToast("Tizimga muvaffaqiyatli kirdingiz!");
+        setTimeout(() => {
+          e.target.reset();
+          closeAuthModal();
+        }, 1300);
+      });
+
+      // Forgot Password Validation
+      document.getElementById("forgot-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const email = document.getElementById("forgot-email").value.trim();
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailRegex.test(email)) {
+          showAuthFeedback("To‘g‘ri email manzilini kiriting.");
+          return;
+        }
+        showAuthFeedback("Parolni tiklash ko‘rsatmasi emailingizga yuborildi!", false);
+        showToast("Tiklash havolasi emailingizga yuborildi.");
+      });
+
+      // Newsletter Subscription
+      document.getElementById("newsletter-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const emailInput = document.getElementById("newsletter-email");
+        const feedback = document.getElementById("newsletter-feedback");
+        const email = emailInput.value.trim();
+
+        if (!email || !email.includes("@")) {
+          showToast("Iltimos, to‘g‘ri email kiriting.", "error");
+          return;
+        }
+
+        feedback.textContent = "🍂 Rahmat! Siz AUTUMN STYLE klubiga muvaffaqiyatli obuna bo‘ldingiz.";
+        feedback.classList.remove("hidden");
+        showToast("Obuna muvaffaqiyatli tasdiqlandi!");
+        emailInput.value = "";
+      });
+
+      // Scroll Reveal IntersectionObserver
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+          }
+        });
+      }, { threshold: 0.08 });
+
+      document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+    });
+  </script>
+</body>
+</html>
